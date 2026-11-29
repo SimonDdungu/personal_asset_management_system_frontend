@@ -8,7 +8,7 @@ import { useAuth } from '@/src/context/auth/AuthContext';
 import FullScreenLoadingSpinner from '../../loading_state/FullScreenLoadingSpinner';
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
-import logo from "@/src/a_branding/Screenshot from 2026-11-21 14-14-06.png"
+import logo from "@/src/a_branding/Logo_transparent.png"
 
 const Sidebar = () => {
   const { logout, isLoggingOut } = useAuth();
@@ -23,11 +23,11 @@ const Sidebar = () => {
   return (
     <aside className="w-55 h-full bg-white border-r border-gray-200 py-5 px-2 flex flex-col overflow-y-auto scrollbar-hide">
       {isLoggingOut && <FullScreenLoadingSpinner bg_color='bg-black/50'/>}
-      <Link href="/dashboard" className='flex flex-col items-center justify-center mb-4 pb-3 border-b'>
-        <div className="w-25 rounded-full overflow-hidden mb-2 relative border">
+      <Link href="/dashboard" className='flex flex-col items-center justify-center mb-5 pb-3 border-b'>
+        <div className="w-25 rounded-full overflow-hidden mb-2 relative ">
           <Image src={logo} alt="Accretion Logo" className='mx-auto w-full h-full'/>
         </div>
-        <h1 className="text-lg font-medium text-gray-900">
+        <h1 className="text-lg tracking-wide font-medium text-gray-900">
           Accretion AMS
         </h1>
       </Link>

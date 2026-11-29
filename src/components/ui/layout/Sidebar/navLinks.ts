@@ -5,6 +5,9 @@ import {
   Wallet,
   FileText,
   Settings,
+  HandIcon,
+  HandCoins,
+  BellRing,
 } from "lucide-react";
 
 export const physicalAssetMenu = [
@@ -35,5 +38,7 @@ export const sidebarItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Physical Assets", icon: Building2, children: physicalAssetMenu },
   { name: "Financial Assets", icon: Wallet, children: financialAssetMenu },
+  { name: "Liabilities", href: "/settings", icon: HandCoins },
+  { name: "Notifications", href: "/settings", icon: BellRing },
   { name: "Settings", href: "/settings", icon: Settings },
 ];
