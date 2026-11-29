@@ -1,10 +1,10 @@
 export const PHYSICAL_ASSETS = [
     "Land",
-    "Houses",
     "Vehicles",
     "Electronics",
     "Furniture",
-    "Real estate",
+    "Real Estate",
     "Machinery & Equipment",
+    "Collectibles & Valuables",
     "Other Physical Assets"
 ]
