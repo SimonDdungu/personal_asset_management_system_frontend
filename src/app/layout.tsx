@@ -24,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <meta name="apple-mobile-web-app-title" content="Accretion AMS" />
       <body className="min-h-full bg-gray-100">
         <Providers>
           {children}
