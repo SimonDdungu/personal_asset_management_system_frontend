@@ -3,6 +3,7 @@
 import { useDeleteLiability, useGetLiability } from "@/src/hooks/liabilities/useLiabilities";
 import { formatDateTime } from "@/src/util/date_time/formatDateTime";
 import { formatLiabilityCategory } from "@/src/util/liability/formatLiabilityCategory";
+import LiabilityPaymentFormSection from "@/src/views/liabilities/components/LiabilityPaymentFormSection";
 import LiabilityPaymentScheduleSection from "@/src/views/liabilities/components/LiabilityPaymentScheduleSection";
 import RecordDetailView from "@/src/views/shared/RecordDetailView";
 
@@ -39,6 +40,9 @@ const LiabilityDetailView = ({ id }: { id: string }) => {
           <div><dt className="text-gray-500">Created</dt><dd>{data?.createdAt ? formatDateTime(data.createdAt) : "—"}</dd></div>
           <div><dt className="text-gray-500">Updated</dt><dd>{data?.updatedAt ? formatDateTime(data.updatedAt) : "—"}</dd></div>
         </dl>
+      )}
+      {!isError && data && (
+        <LiabilityPaymentFormSection liabilityId={data.id} currency={data.currency} />
       )}
       {!isError && data && <LiabilityPaymentScheduleSection liabilityId={data.id} currency={data.currency} />}
     </RecordDetailView>
