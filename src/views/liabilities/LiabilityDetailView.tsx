@@ -1,0 +1,44 @@
+"use client"
+
+import { useDeleteLiability, useGetLiability } from "@/src/hooks/liabilities/useLiabilities";
+import { formatDateTime } from "@/src/util/date_time/formatDateTime";
+import RecordDetailView from "@/src/views/shared/RecordDetailView";
+
+const LiabilityDetailView = ({ id }: { id: string }) => {
+  const { data, isLoading, isFetching, isError } = useGetLiability(id);
+  const deleteLiability = useDeleteLiability();
+
+  return (
+    <RecordDetailView
+      title="Liability"
+      recordName={data?.creditor ?? "Liability"}
+      basePath="/liabilities"
+      editPath={`/liabilities/${id}/edit`}
+      isLoading={isLoading}
+      isFetching={isFetching}
+      hasError={isError}
+      isDeleting={deleteLiability.isPending}
+      onDelete={() => deleteLiability.mutateAsync(id).then(() => undefined)}
+    >
+      {isError ? (
+        <p role="alert" className="text-sm text-red-600">Could not load this liability.</p>
+      ) : (
+        <dl className="grid gap-5 sm:grid-cols-2">
+          <div><dt className="text-gray-500">Category</dt><dd>{data?.category ?? "—"}</dd></div>
+          <div><dt className="text-gray-500">Creditor</dt><dd>{data?.creditor ?? "—"}</dd></div>
+          <div><dt className="text-gray-500">Original amount</dt><dd>{data ? `${data.currency} ${data.originalAmount.toLocaleString()}` : "—"}</dd></div>
+          <div><dt className="text-gray-500">Outstanding amount</dt><dd>{data ? `${data.currency} ${data.outstandingAmount.toLocaleString()}` : "—"}</dd></div>
+          <div><dt className="text-gray-500">Secured</dt><dd>{data?.secured ? "Yes" : "No"}</dd></div>
+          <div><dt className="text-gray-500">Interest rate</dt><dd>{data?.interestRate == null ? "—" : `${data.interestRate}%`}</dd></div>
+          <div><dt className="text-gray-500">Start date</dt><dd>{data?.startDate ?? "—"}</dd></div>
+          <div><dt className="text-gray-500">Maturity date</dt><dd>{data?.maturityDate ?? "—"}</dd></div>
+          <div className="sm:col-span-2"><dt className="text-gray-500">Description</dt><dd className="whitespace-pre-wrap">{data?.description ?? "—"}</dd></div>
+          <div><dt className="text-gray-500">Created</dt><dd>{data?.createdAt ? formatDateTime(data.createdAt) : "—"}</dd></div>
+          <div><dt className="text-gray-500">Updated</dt><dd>{data?.updatedAt ? formatDateTime(data.updatedAt) : "—"}</dd></div>
+        </dl>
+      )}
+    </RecordDetailView>
+  );
+};
+
+export default LiabilityDetailView;

@@ -1,12 +1,12 @@
 "use client"
 import FullScreenLoadingSpinner from '@/src/components/ui/loading_state/FullScreenLoadingSpinner'
-import LiabilitiesEditView from '@/src/views/asset_properties/financial_assets/Liabilities/LiabilitiesEditView'
+import LiabilityEditView from '@/src/views/liabilities/LiabilityEditView'
 import { useParams } from 'next/navigation'
 import { Suspense } from 'react'
 
 const LiabilityEditDetails = () => {
   const {id} = useParams<{id: string}>()
-  return <LiabilitiesEditView id={id}/>
+  return <LiabilityEditView id={id}/>
 }
 
 const page = () => (

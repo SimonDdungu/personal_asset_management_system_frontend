@@ -27,7 +27,6 @@ export const financialAssetMenu = [
   { name: "Cash", href: "/assets/financial/cash" },
   { name: "Insurance Policies", href: "/assets/financial/insurance" },
   { name: "Investments", href: "/assets/financial/investments" },
-  { name: "Liabilities", href: "/assets/financial/liabilities" },
   { name: "Loans", href: "/assets/financial/loans" },
   { name: "Retirement Funds", href: "/assets/financial/retirement" },
   { name: "Savings", href: "/assets/financial/savings" },
@@ -38,7 +37,8 @@ export const sidebarItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Physical Assets", icon: Building2, children: physicalAssetMenu },
   { name: "Financial Assets", icon: Wallet, children: financialAssetMenu },
-  { name: "Liabilities", href: "/settings", icon: HandCoins },
-  { name: "Notifications", href: "/settings", icon: BellRing },
+  { name: "Liabilities", href: "/liabilities", icon: HandCoins },
+  { name: "Valuation History", href: "/assets/valuation-history", icon: FileText },
+  { name: "Notifications", href: "/notifications", icon: BellRing },
   { name: "Settings", href: "/settings", icon: Settings },
 ];

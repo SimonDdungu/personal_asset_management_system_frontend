@@ -1,4 +1,4 @@
-import LiabilitiesView from '@/src/views/asset_properties/financial_assets/Liabilities/LiabilitiesView'
+import LiabilitiesView from '@/src/views/liabilities/LiabilitiesView'
 
 const LiabilitiesPage = () => <LiabilitiesView />
 
