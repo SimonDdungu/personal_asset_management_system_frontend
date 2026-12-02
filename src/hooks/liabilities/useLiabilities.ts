@@ -208,7 +208,7 @@ export const useGetLiabilityPayments = (filters?: LiabilityPaymentFilters) => {
     queryFn: async () => {
       try {
         const response = await api.get<PaginatedResponse<LiabilityPaymentSearchResponse>>(
-          endpoint.PAYMENT,
+          endpoint.PAYMENTS,
           { params: { ...filters } },
         );
         return response.data;
@@ -225,7 +225,7 @@ export const useGetLiabilityPayment = (id: string) => {
     queryKey: ["liability-payment", id],
     queryFn: async () => {
       try {
-        const response = await api.get<LiabilityPaymentResponse>(`${endpoint.PAYMENT}/${id}`);
+        const response = await api.get<LiabilityPaymentResponse>(`${endpoint.PAYMENTS}/${id}`);
         return response.data;
       } catch (error) {
         logApiError("Get liability payment", error);
@@ -241,7 +241,7 @@ export const useCreateLiabilityPayment = () => {
   return useMutation({
     mutationFn: async (data: CreateLiabilityPaymentRequest) => {
       try {
-        const response = await api.post<LiabilityPaymentResponse>(endpoint.PAYMENT, data);
+        const response = await api.post<LiabilityPaymentResponse>(endpoint.PAYMENTS, data);
         return response.data;
       } catch (error) {
         logApiError("Create liability payment", error);
@@ -263,7 +263,7 @@ export const useDeleteLiabilityPayment = () => {
   return useMutation({
     mutationFn: async (id: string) => {
       try {
-        const response = await api.delete(`${endpoint.PAYMENT}/${id}`);
+        const response = await api.delete(`${endpoint.PAYMENTS}/${id}`);
         return response.data;
       } catch (error) {
         logApiError("Delete liability payment", error);

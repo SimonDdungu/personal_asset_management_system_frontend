@@ -52,7 +52,7 @@ export const API_ENDPOINTS = {
     TOTAL: "liabilities/total",
     MONTHLY_TREND: "liabilities/monthly-trend",
     TOP_LIABILITIES: "liabilities/top-liabilities",
-    PAYMENT: "liabilities/payment",
+    PAYMENTS: "liabilities/payments",
     PAYMENT_SCHEDULE: "liabilities/payment-schedules",
     COLLATERAL: "liabilities/collateral",
     COLLATERAL_TOTAL: "liabilities/collateral/total-estimate",
