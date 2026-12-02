@@ -45,6 +45,15 @@ export interface LiabilityPaymentScheduleSearchFilter {
     maxInstalmentAmount?: number;
 }
 
+export interface LiabilityValuationHistorySearchFilter {
+    liabilityId?: string;
+    currency?: string;
+    minOutstandingAmount?: number;
+    maxOutstandingAmount?: number;
+    recordedAfter?: string;
+    recordedBefore?: string;
+}
+
 export interface LiabilityAssetFilters extends PaginationFilters {
     assetName?: string;
     creditor?: string;

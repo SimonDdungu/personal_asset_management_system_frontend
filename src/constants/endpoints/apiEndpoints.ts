@@ -41,12 +41,40 @@ export const API_ENDPOINTS = {
     AVERAGE_PHYSICAL: "/assets/physical/average",
     AVERAGE_FINANCIAL: "/assets/financial/average",
   },
+
+  ASSETS_VALUATION: {
+    BASE: "assets/valuation-history",
+
+  },
+
+  LIABILITIES: {
+    BASE: "liabilities",
+    TOTAL: "liabilities/total",
+    MONTHLY_TREND: "liabilities/monthly-trend",
+    TOP_LIABILITIES: "liabilities/top-liabilities",
+    PAYMENT: "liabilities/payment",
+    PAYMENT_SCHEDULE: "liabilities/payment-schedules",
+    COLLATERAL: "liabilities/collateral",
+    COLLATERAL_TOTAL: "liabilities/collateral/total-estimate",
+    VALUATION_HISTORY: "liabilities/valuation-history",
+  },
+
   USERS: {
     CREATE: "/auth/register",
     LOGIN: "/auth/login",
     LOGOUT: "/auth/logout",
     ME: "auth/me"
   },
+
+  NETWORTH: {
+    BASE: "networth",
+    MONTHLY_TREND: "networth/monthly-trend",
+  },
+
+  NOTIFICATIONS: {
+    BASE: "notifications"
+  },
+
   METRICS: {
     BASE: "/metrics",
     TOTAL_NETWORTH: "/metrics/total-networth",

@@ -37,9 +37,13 @@ const Sidebar = () => {
       {sidebarItems.map((item) => {
         const Icon = item.icon;
         const hasChildren = !!item.children;
-        const isOpen = openMenus.includes(item.name);
-
-        const active = hasChildren ? item.children.some((child) => pathname === child.href) : pathname === item.href;
+        const activeChildHref = hasChildren
+          ? item.children
+              .filter((child) => pathname === child.href || pathname.startsWith(`${child.href}/`))
+              .sort((a, b) => b.href.length - a.href.length)[0]?.href
+          : undefined;
+        const active = hasChildren ? Boolean(activeChildHref) : pathname === item.href;
+        const isOpen = openMenus.includes(item.name) || (hasChildren && active);
 
         // Dropdown items
         if (hasChildren) {
@@ -59,7 +63,7 @@ const Sidebar = () => {
               {isOpen && (
                 <div className="ml-8 mt-2 space-y-1 border-l pl-3">
                   {item.children.map((child) => (
-                    <Link key={child.name} href={child.href} className={`block px-3 py-2 rounded-lg text-xs transition ${pathname === child.href ? "bg-blue-100 text-blue-700" : "text-gray-500 hover:bg-gray-100"}`}>
+                    <Link key={child.name} href={child.href} className={`block px-3 py-2 rounded-lg text-xs transition ${activeChildHref === child.href ? "bg-blue-100 text-blue-700" : "text-gray-500 hover:bg-gray-100"}`}>
                       {child.name}
                     </Link>
                   ))}

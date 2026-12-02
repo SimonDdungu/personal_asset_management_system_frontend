@@ -167,3 +167,21 @@ export interface LiabilityMonthlyTrend {
     month: string;
     total: number;
 }
+
+export interface LiabilityValuationHistoryResponse {
+    id: string;
+    liabilityId: string;
+    liabilityName: string;
+    currency: string;
+    outstandingAmount: number;
+    recordedAt: string;
+}
+
+export interface LiabilityValuationHistorySearchResponse {
+    id: string;
+    liabilityId: string;
+    liabilityName: string;
+    currency: string;
+    outstandingAmount: number;
+    recordedAt: string;
+}

@@ -1,11 +1,9 @@
 import {
   LayoutDashboard,
-  Boxes,
   Building2,
   Wallet,
   FileText,
   Settings,
-  HandIcon,
   HandCoins,
   BellRing,
 } from "lucide-react";
@@ -33,12 +31,19 @@ export const financialAssetMenu = [
   { name: "Stocks", href: "/assets/financial/stocks" },
 ];
 
+export const liabilityMenu = [
+  { name: "Analytics", href: "/liabilities/analytics" },
+  { name: "Liabilities", href: "/liabilities" },
+  { name: "Payments", href: "/liabilities/payments" },
+  { name: "Liability Valuation History", href: "/liabilities/valuation-history" },
+];
+
 export const sidebarItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Physical Assets", icon: Building2, children: physicalAssetMenu },
   { name: "Financial Assets", icon: Wallet, children: financialAssetMenu },
-  { name: "Liabilities", href: "/liabilities", icon: HandCoins },
-  { name: "Valuation History", href: "/assets/valuation-history", icon: FileText },
+  { name: "Asset Valuation History", href: "/assets/valuation-history", icon: FileText },
+  { name: "Liabilities", icon: HandCoins, children: liabilityMenu },
   { name: "Notifications", href: "/notifications", icon: BellRing },
   { name: "Settings", href: "/settings", icon: Settings },
 ];
