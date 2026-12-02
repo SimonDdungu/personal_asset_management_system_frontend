@@ -118,7 +118,7 @@ export interface CreateLiabilityPaymentScheduleRequest {
     instalmentAmount: number;
     instalmentDueDate: string;
     frequency: string;
-    active?: boolean;
+    active: boolean;
 }
 
 export interface UpdateLiabilityPaymentScheduleRequest {
