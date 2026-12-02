@@ -13,8 +13,8 @@ import { ReactNode } from "react";
 interface RecordListViewProps<T extends { id: string }> {
   title: string;
   basePath: string;
-  createPath: string;
-  createLabel: string;
+  createPath?: string;
+  createLabel?: string;
   columns: LegacyColumnDef<T>[];
   data?: PaginatedResponse<T>;
   isLoading: boolean;
@@ -58,7 +58,9 @@ const RecordListView = <T extends { id: string }>({
     <section className="px-10 py-10">
       <div className="mb-5 flex items-center justify-between border-b pb-3">
         <h1 className="text-xl">All {title}</h1>
-        <BlueButton link={createPath} label={createLabel} icon={Plus} />
+        {createPath && createLabel && (
+          <BlueButton link={createPath} label={createLabel} icon={Plus} />
+        )}
       </div>
 
       <div className="mb-5 rounded-lg border bg-white p-5">

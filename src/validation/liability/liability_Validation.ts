@@ -15,6 +15,9 @@ const interestRateSchema = z.number()
     .max(100, "Interest rate cannot exceed 100%.");
 
 export const createLiabilitySchema = z.object({
+    name: z.string("Name is required.")
+        .min(1, "Name is required.")
+        .max(255, "Name exceeds limit."),
     creditor: z.string("Creditor is required.")
         .min(1, "Creditor is required.")
         .max(255, "Creditor exceeds limit."),
@@ -33,6 +36,7 @@ export const createLiabilitySchema = z.object({
 export type CreateLiabilityFormData = z.infer<typeof createLiabilitySchema>;
 
 export const updateLiabilitySchema = z.object({
+    name: z.string().max(255, "Name exceeds limit.").optional(),
     creditor: z.string().max(255, "Creditor exceeds limit.").optional(),
     category: z.string().optional(),
     currency: currencySchema.optional(),

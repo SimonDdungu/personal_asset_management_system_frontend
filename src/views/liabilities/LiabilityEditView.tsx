@@ -18,6 +18,7 @@ const LiabilityEditView = ({ id }: { id: string }) => {
   const methods = useForm<UpdateLiabilityFormData>({
     resolver: zodResolver(updateLiabilitySchema),
     values: data ? {
+      name: data.name,
       creditor: data.creditor,
       category: data.category,
       currency: data.currency,

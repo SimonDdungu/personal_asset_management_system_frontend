@@ -2,6 +2,7 @@
 
 import { useDeleteLiability, useGetLiability } from "@/src/hooks/liabilities/useLiabilities";
 import { formatDateTime } from "@/src/util/date_time/formatDateTime";
+import { formatLiabilityCategory } from "@/src/util/liability/formatLiabilityCategory";
 import RecordDetailView from "@/src/views/shared/RecordDetailView";
 
 const LiabilityDetailView = ({ id }: { id: string }) => {
@@ -11,7 +12,7 @@ const LiabilityDetailView = ({ id }: { id: string }) => {
   return (
     <RecordDetailView
       title="Liability"
-      recordName={data?.creditor ?? "Liability"}
+      recordName={data?.name ?? "Liability"}
       basePath="/liabilities"
       editPath={`/liabilities/${id}/edit`}
       isLoading={isLoading}
@@ -24,7 +25,8 @@ const LiabilityDetailView = ({ id }: { id: string }) => {
         <p role="alert" className="text-sm text-red-600">Could not load this liability.</p>
       ) : (
         <dl className="grid gap-5 sm:grid-cols-2">
-          <div><dt className="text-gray-500">Category</dt><dd>{data?.category ?? "—"}</dd></div>
+          <div><dt className="text-gray-500">Name</dt><dd>{data?.name ?? "—"}</dd></div>
+          <div><dt className="text-gray-500">Category</dt><dd>{data?.category ? formatLiabilityCategory(data.category) : "—"}</dd></div>
           <div><dt className="text-gray-500">Creditor</dt><dd>{data?.creditor ?? "—"}</dd></div>
           <div><dt className="text-gray-500">Original amount</dt><dd>{data ? `${data.currency} ${data.originalAmount.toLocaleString()}` : "—"}</dd></div>
           <div><dt className="text-gray-500">Outstanding amount</dt><dd>{data ? `${data.currency} ${data.outstandingAmount.toLocaleString()}` : "—"}</dd></div>

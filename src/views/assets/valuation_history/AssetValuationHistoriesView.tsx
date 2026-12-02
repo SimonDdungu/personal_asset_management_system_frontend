@@ -38,8 +38,6 @@ const AssetValuationHistoriesView = () => {
     <RecordListView
       title="Valuation Histories"
       basePath="/assets/valuation-history"
-      createPath="/assets/valuation-history/new"
-      createLabel="Record Valuation"
       columns={columns}
       data={data}
       isLoading={isLoading}

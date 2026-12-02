@@ -1,4 +1,5 @@
 export interface CreateLiabilityRequest {
+    name: string;
     creditor: string;
     category: string;
     currency: string;
@@ -12,6 +13,7 @@ export interface CreateLiabilityRequest {
 }
 
 export interface UpdateLiabilityRequest {
+    name?: string;
     creditor?: string;
     category?: string;
     currency?: string;
@@ -26,6 +28,7 @@ export interface UpdateLiabilityRequest {
 
 export interface LiabilityResponse {
     id: string;
+    name: string;
     creditor: string;
     category: string;
     currency: string;
@@ -43,6 +46,7 @@ export interface LiabilityResponse {
 
 export interface LiabilitySearchResponse {
     id: string;
+    name: string;
     creditor: string;
     category: string;
     currency: string;
