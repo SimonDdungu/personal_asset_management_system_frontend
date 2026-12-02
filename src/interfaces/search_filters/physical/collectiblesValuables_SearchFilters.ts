@@ -1,6 +1,6 @@
 import { PaginationFilters } from "../../pagination/paginationFilters";
 
-export interface CollectiblesValuablesAssetFilters extends PaginationFilters {
+export interface CollectiblesValuablesSearchFilter {
   assetName?: string;
   creator?: string;
   serialNumber?: string;
@@ -11,3 +11,5 @@ export interface CollectiblesValuablesAssetFilters extends PaginationFilters {
   minValue?: number;
   maxValue?: number;
 }
+
+export interface CollectiblesValuablesAssetFilters extends CollectiblesValuablesSearchFilter, PaginationFilters {}

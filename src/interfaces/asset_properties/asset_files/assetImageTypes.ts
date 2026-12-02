@@ -10,6 +10,10 @@ export interface AssetImageResponse {
     isPrimary: boolean;
 }
 
+export interface UpdateAssetImageRequest {
+    primaryImageIndex?: number;
+}
+
 export interface AssetImageUploadResponse {
     id: string;
     assetId: string;

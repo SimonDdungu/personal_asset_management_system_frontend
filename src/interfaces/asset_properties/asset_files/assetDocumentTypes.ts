@@ -9,6 +9,14 @@ export interface AssetDocumentResponse {
     originalFileName: string;
 }
 
+export interface UpdateAssetDocumentRequest {
+    assetDocumentTypeName: string;
+}
+
+export interface AssetDocumentTypeResponse {
+    name: string;
+}
+
 export interface AssetDocumentUploadResponse {
     id: string;
     assetId: string;

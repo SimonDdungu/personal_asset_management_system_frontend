@@ -1,11 +1,7 @@
-import { CreateAssetsRequest } from "../assetTypes";
-import { AssetDocumentUploadResponse, CreateAssetDocumentRequest } from "../asset_files/assetDocumentTypes";
-import { AssetImageResponse, AssetImageUploadResponse, CreateAssetImageRequest } from "../asset_files/assetImageTypes";
+import { AssetDocumentUploadResponse } from "../asset_files/assetDocumentTypes";
+import { AssetImageResponse, AssetImageUploadResponse } from "../asset_files/assetImageTypes";
 
 export interface CreateElectronicsRequest {
-    asset: CreateAssetsRequest;
-    images?: CreateAssetImageRequest;
-    documents?: CreateAssetDocumentRequest;
     brand: string;
     model?: string;
     serialNumber?: string;
@@ -50,10 +46,6 @@ export interface ElectronicSearchResponse {
     assetType: string;
     assetCategory: string;
     brand: string;
-    model?: string;
-    serialNumber?: string;
-    color?: string;
-    year?: number;
     image?: AssetImageResponse;
     currency: string;
     currentValue: number;

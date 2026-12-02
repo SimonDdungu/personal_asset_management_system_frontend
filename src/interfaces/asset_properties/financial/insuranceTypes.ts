@@ -1,9 +1,6 @@
-import { CreateAssetsRequest } from "../assetTypes";
-import { AssetDocumentUploadResponse, CreateAssetDocumentRequest } from "../asset_files/assetDocumentTypes";
+import { AssetDocumentUploadResponse } from "../asset_files/assetDocumentTypes";
 
 export interface CreateInsuranceRequest {
-    asset: CreateAssetsRequest;
-    documents?: CreateAssetDocumentRequest;
     provider: string;
     premiumAmount: number;
     premiumFrequency: string;

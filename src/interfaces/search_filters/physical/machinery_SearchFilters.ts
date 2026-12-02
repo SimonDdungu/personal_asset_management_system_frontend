@@ -1,6 +1,6 @@
 import { PaginationFilters } from "../../pagination/paginationFilters";
 
-export interface MachineryAssetFilters extends PaginationFilters {
+export interface MachinerySearchFilter {
   assetName?: string;
   brand?: string;
   model?: string;
@@ -11,3 +11,5 @@ export interface MachineryAssetFilters extends PaginationFilters {
   minValue?: number;
   maxValue?: number;
 }
+
+export interface MachineryAssetFilters extends MachinerySearchFilter, PaginationFilters {}

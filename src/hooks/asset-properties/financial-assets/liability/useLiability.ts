@@ -1,7 +1,7 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
-import { LiabilityResponse, LiabilitySearchResponse, UpdateLiabilityRequest } from "@/src/interfaces/asset_properties/financial/liabilityTypes";
+import { LiabilityResponse, LiabilitySearchResponse, UpdateLiabilityRequest } from "@/src/interfaces/liability/liabilityTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
-import { LiabilityAssetFilters } from "@/src/interfaces/search_filters/financial/liability_SearchFilters";
+import { LiabilityAssetFilters } from "@/src/interfaces/liability/liabilitySearchFilters";
 import api from "@/src/lib/api";
 import { logApiError } from "@/src/util/logApiError";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";

@@ -1,6 +1,6 @@
 import { PaginationFilters } from "../../pagination/paginationFilters";
 
-export interface RealEstateAssetFilters extends PaginationFilters  {
+export interface RealEstateSearchFilter {
   assetName?: string;
   address?: string;
 
@@ -33,3 +33,5 @@ export interface RealEstateAssetFilters extends PaginationFilters  {
   minValue?: number;
   maxValue?: number;
 }
+
+export interface RealEstateAssetFilters extends RealEstateSearchFilter, PaginationFilters {}

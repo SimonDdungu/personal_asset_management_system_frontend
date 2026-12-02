@@ -1,9 +1,11 @@
-import { CreateAssetsRequest } from "../assetTypes";
-import { AssetDocumentUploadResponse, CreateAssetDocumentRequest } from "../asset_files/assetDocumentTypes";
+import { AssetDocumentUploadResponse } from "../asset_files/assetDocumentTypes";
 
 export interface CreatePhysicalCashRequest {
-    asset: CreateAssetsRequest;
-    documents?: CreateAssetDocumentRequest;
+    [key: string]: never;
+}
+
+export interface UpdatePhysicalCashRequest {
+    [key: string]: never;
 }
 
 export interface PhysicalCashResponse {

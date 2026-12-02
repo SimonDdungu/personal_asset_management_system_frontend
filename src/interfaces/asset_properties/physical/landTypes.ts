@@ -1,11 +1,7 @@
-import { CreateAssetsRequest } from "../assetTypes";
-import { AssetDocumentUploadResponse, CreateAssetDocumentRequest } from "../asset_files/assetDocumentTypes";
-import { AssetImageResponse, AssetImageUploadResponse, CreateAssetImageRequest } from "../asset_files/assetImageTypes";
+import { AssetDocumentUploadResponse } from "../asset_files/assetDocumentTypes";
+import { AssetImageResponse, AssetImageUploadResponse } from "../asset_files/assetImageTypes";
 
 export interface CreateLandRequest {
-    asset: CreateAssetsRequest;
-    images?: CreateAssetImageRequest;
-    documents?: CreateAssetDocumentRequest;
     address: string;
     plotNumber: string;
     landSize: number;
@@ -26,8 +22,8 @@ export interface LandResponse {
     acquisition: string;
     assetType: string;
     assetCategory: string;
-    address: string;
     description?: string;
+    address: string;
     plotNumber: string;
     landSize: number;
     landSizeUnit: string;

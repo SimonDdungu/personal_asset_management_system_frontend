@@ -1,6 +1,6 @@
 import { PaginationFilters } from "../../pagination/paginationFilters";
 
-export interface SavingsAssetFilters extends PaginationFilters {
+export interface SavingsSearchFilter {
   assetName?: string;
   institution?: string;
   accountNumber?: string;
@@ -12,3 +12,5 @@ export interface SavingsAssetFilters extends PaginationFilters {
   minValue?: number;
   maxValue?: number;
 }
+
+export interface SavingsAssetFilters extends SavingsSearchFilter, PaginationFilters {}

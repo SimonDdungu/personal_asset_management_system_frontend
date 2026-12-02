@@ -1,11 +1,7 @@
-import { CreateAssetsRequest } from "../assetTypes";
-import { AssetDocumentUploadResponse, CreateAssetDocumentRequest } from "../asset_files/assetDocumentTypes";
-import { AssetImageResponse, AssetImageUploadResponse, CreateAssetImageRequest } from "../asset_files/assetImageTypes";
+import { AssetDocumentUploadResponse } from "../asset_files/assetDocumentTypes";
+import { AssetImageResponse, AssetImageUploadResponse } from "../asset_files/assetImageTypes";
 
 export interface CreateCollectiblesValuablesRequest {
-    asset: CreateAssetsRequest;
-    images?: CreateAssetImageRequest;
-    documents?: CreateAssetDocumentRequest;
     creator?: string;
     serialNumber?: string;
     material?: string;

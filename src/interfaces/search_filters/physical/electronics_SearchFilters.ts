@@ -1,6 +1,6 @@
 import { PaginationFilters } from "../../pagination/paginationFilters";
 
-export interface ElectronicsAssetFilters extends PaginationFilters {
+export interface ElectronicSearchFilter {
   assetName?: string;
   brand?: string;
   model?: string;
@@ -12,3 +12,5 @@ export interface ElectronicsAssetFilters extends PaginationFilters {
   minValue?: number;
   maxValue?: number;
 }
+
+export interface ElectronicsAssetFilters extends ElectronicSearchFilter, PaginationFilters {}

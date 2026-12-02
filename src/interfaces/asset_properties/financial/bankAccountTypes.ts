@@ -1,14 +1,12 @@
-import { AssetDocumentUploadResponse, CreateAssetDocumentRequest } from "../asset_files/assetDocumentTypes";
+import { AssetDocumentUploadResponse } from "../asset_files/assetDocumentTypes";
 
 export interface CreateBankAccountRequest {
     assetId: string;
-    documents?: CreateAssetDocumentRequest;
     bank: string;
     bankAccountNumber: string;
     interestRate?: number;
     currency: string;
     currentBalance: number;
-    previousBalance: number;
 }
 
 export interface UpdateBankAccountRequest {
@@ -29,7 +27,6 @@ export interface BankAccountResponse {
     interestRate?: number;
     currency: string;
     currentBalance: number;
-    previousBalance: number;
     currentBalanceUpdatedAt: string;
     documents?: AssetDocumentUploadResponse[];
     createdAt: string;

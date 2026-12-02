@@ -1,6 +1,6 @@
 import { PaginationFilters } from "../../pagination/paginationFilters";
 
-export interface LandAssetFilters extends PaginationFilters {
+export interface LandSearchFilter {
   assetName?: string;
   address?: string;
   description?: string;
@@ -12,3 +12,5 @@ export interface LandAssetFilters extends PaginationFilters {
   minValue?: number;
   maxValue?: number;
 }
+
+export interface LandAssetFilters extends LandSearchFilter, PaginationFilters {}

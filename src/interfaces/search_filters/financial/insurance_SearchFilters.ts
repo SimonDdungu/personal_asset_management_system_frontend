@@ -1,6 +1,6 @@
 import { PaginationFilters } from "../../pagination/paginationFilters";
 
-export interface InsuranceAssetFilters extends PaginationFilters {
+export interface InsuranceSearchFilter {
   assetName?: string;
   provider?: string;
   minPremiumAmount?: number;
@@ -14,3 +14,5 @@ export interface InsuranceAssetFilters extends PaginationFilters {
   minValue?: number;
   maxValue?: number;
 }
+
+export interface InsuranceAssetFilters extends InsuranceSearchFilter, PaginationFilters {}

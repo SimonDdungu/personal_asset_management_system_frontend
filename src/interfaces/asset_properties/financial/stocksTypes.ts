@@ -1,9 +1,6 @@
-import { CreateAssetsRequest } from "../assetTypes";
-import { AssetDocumentUploadResponse, CreateAssetDocumentRequest } from "../asset_files/assetDocumentTypes";
+import { AssetDocumentUploadResponse } from "../asset_files/assetDocumentTypes";
 
 export interface CreateStocksRequest {
-    asset: CreateAssetsRequest;
-    documents?: CreateAssetDocumentRequest;
     tickerSymbol: string;
     numberShares: number;
     brokerage: string;

@@ -1,6 +1,6 @@
 import { GENDER } from "@/src/constants/auth/gender";
 
-export interface signupTypes {
+export interface CreateUserRequest {
     firstName: string;
     lastName: string;
     email: string;
@@ -8,3 +8,5 @@ export interface signupTypes {
     password: string;
     gender: GENDER;
 }
+
+export type signupTypes = CreateUserRequest;

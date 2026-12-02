@@ -1,8 +1,8 @@
 "use client"
 import { LegacyColumnDef } from '@tanstack/react-table/legacy'
 import { useGetLiabilityAssets } from '@/src/hooks/asset-properties/financial-assets/liability/useLiability'
-import { LiabilitySearchResponse } from '@/src/interfaces/asset_properties/financial/liabilityTypes'
-import { LiabilityAssetFilters } from '@/src/interfaces/search_filters/financial/liability_SearchFilters'
+import { LiabilitySearchResponse } from '@/src/interfaces/liability/liabilityTypes'
+import { LiabilityAssetFilters } from '@/src/interfaces/liability/liabilitySearchFilters'
 import FinancialAssetListView, { FinancialAssetSearchField } from '../components/FinancialAssetListView'
 import { useFinancialAssetFilters } from '../features/useFinancialAssetFilters'
 import { formatFinancialNumber } from '../utils/formatFinancialNumber'

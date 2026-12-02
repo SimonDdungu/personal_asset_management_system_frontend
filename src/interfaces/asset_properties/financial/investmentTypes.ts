@@ -1,9 +1,6 @@
-import { CreateAssetsRequest } from "../assetTypes";
-import { AssetDocumentUploadResponse, CreateAssetDocumentRequest } from "../asset_files/assetDocumentTypes";
+import { AssetDocumentUploadResponse } from "../asset_files/assetDocumentTypes";
 
 export interface CreateInvestmentRequest {
-    asset: CreateAssetsRequest;
-    documents?: CreateAssetDocumentRequest;
     quantity: number;
     institution?: string;
     interestRate?: number;

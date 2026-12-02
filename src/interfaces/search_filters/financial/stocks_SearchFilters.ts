@@ -1,6 +1,6 @@
 import { PaginationFilters } from "../../pagination/paginationFilters";
 
-export interface StocksAssetFilters extends PaginationFilters {
+export interface StocksSearchFilter {
   assetName?: string;
   tickerSymbol?: string;
   minNumberShares?: number;
@@ -10,3 +10,5 @@ export interface StocksAssetFilters extends PaginationFilters {
   minValue?: number;
   maxValue?: number;
 }
+
+export interface StocksAssetFilters extends StocksSearchFilter, PaginationFilters {}
