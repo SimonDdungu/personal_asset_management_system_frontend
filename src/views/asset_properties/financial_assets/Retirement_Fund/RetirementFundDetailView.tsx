@@ -1,16 +1,20 @@
 "use client"
+import DownloadRecordAsPdfButton from '@/src/components/ui/buttons/DownloadRecordAsPdfButton'
 import FinancialDetailViewLayout from '@/src/components/ui/layout/FinancialDetailViewLayout'
 import { useGetRetirementFundAsset } from '@/src/hooks/asset-properties/financial-assets/retirement_fund/useRetirementFund'
-import FinancialAssetPropertyGrid, { FinancialAssetProperty } from '../components/FinancialAssetPropertyGrid'
+import { createAssetPdfSections } from '@/src/util/pdf/createAssetPdfSections'
+import { PdfField } from '@/src/util/pdf/downloadRecordAsPdf'
+import FinancialAssetPropertyGrid from '../components/FinancialAssetPropertyGrid'
 
 const RetirementFundDetailView = ({id}: {id: string}) => {
   const {data, isLoading, isFetching} = useGetRetirementFundAsset(id)
   const documents = data?.documents?.[0]?.documents
   const documentUploadId = data?.documents?.[0]?.id
 
-  const fields: FinancialAssetProperty[] = [
+  const fields: PdfField[] = [
     {label: 'Provider', value: data?.provider ?? 'N/A'},
   ]
+  const pdfSections = data ? createAssetPdfSections(data, [{title: 'Retirement fund details', fields}]) : []
 
   return (
     <FinancialDetailViewLayout
@@ -30,6 +34,7 @@ const RetirementFundDetailView = ({id}: {id: string}) => {
       isLoading={isLoading}
       isFetching={isFetching}
       basePath='/assets/financial/retirement'
+      headerActions={<DownloadRecordAsPdfButton title={data?.assetName ?? 'Retirement fund'} sections={pdfSections} disabled={!data || isLoading || isFetching}/>}
     >
       <FinancialAssetPropertyGrid fields={fields}/>
     </FinancialDetailViewLayout>

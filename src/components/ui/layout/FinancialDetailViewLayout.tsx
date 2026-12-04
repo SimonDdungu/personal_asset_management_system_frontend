@@ -28,9 +28,10 @@ interface FinancialViewLayoutProps {
     isLoading?: boolean,
     isFetching?: boolean,
     basePath?: string,
+    headerActions?: ReactNode,
 }
 const FinancialViewLayout = ({assetCategory, itemId, assetName, assetLabel, children, currentCurrency, currentValue, updatedAt, createdAt, description, assetDocuments, assetUploadDocId,
-    currentValueUpdatedAt, assetId, isLoading, isFetching, basePath}: FinancialViewLayoutProps) => {
+    currentValueUpdatedAt, assetId, isLoading, isFetching, basePath, headerActions}: FinancialViewLayoutProps) => {
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
     const { mutateAsync: deleteAsset, isPending: isDeleting } = useDeleteAsset();
         
@@ -52,6 +53,7 @@ const FinancialViewLayout = ({assetCategory, itemId, assetName, assetLabel, chil
                         <span className='text-xl'>{assetCategory ?? "Asset"}</span>
                     </Link>
                     <div className='flex flex-row items-center gap-x-3'>
+                       {headerActions}
                        <BlueButton disabled={isLoading || isFetching} link={`${basePath}/${itemId}/edit`} label='Edit' icon={PencilIcon}/>
                        <WhiteButton disabled={isLoading || isFetching || isDeleting} textColor='text-red-600' label='Delete' onClick={() => setDeleteDialogOpen(true)} icon={Trash2}/>
                     </div>

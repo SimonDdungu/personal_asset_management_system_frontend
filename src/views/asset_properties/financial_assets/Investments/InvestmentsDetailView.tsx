@@ -1,7 +1,10 @@
 "use client"
+import DownloadRecordAsPdfButton from '@/src/components/ui/buttons/DownloadRecordAsPdfButton'
 import FinancialDetailViewLayout from '@/src/components/ui/layout/FinancialDetailViewLayout'
 import { useGetInvestmentAsset } from '@/src/hooks/asset-properties/financial-assets/investment/useInvestment'
-import FinancialAssetPropertyGrid, { FinancialAssetProperty } from '../components/FinancialAssetPropertyGrid'
+import { createAssetPdfSections } from '@/src/util/pdf/createAssetPdfSections'
+import { PdfField } from '@/src/util/pdf/downloadRecordAsPdf'
+import FinancialAssetPropertyGrid from '../components/FinancialAssetPropertyGrid'
 import { formatFinancialNumber, formatOptionalFinancialNumber } from '../utils/formatFinancialNumber'
 
 const InvestmentsDetailView = ({id}: {id: string}) => {
@@ -9,7 +12,7 @@ const InvestmentsDetailView = ({id}: {id: string}) => {
   const documents = data?.documents?.[0]?.documents
   const documentUploadId = data?.documents?.[0]?.id
 
-  const fields: FinancialAssetProperty[] = [
+  const fields: PdfField[] = [
     {label: 'Quantity', value: formatOptionalFinancialNumber(data?.quantity)},
     {label: 'Institution', value: data?.institution ?? 'N/A'},
     ...(typeof data?.interestRate === 'number'
@@ -17,6 +20,7 @@ const InvestmentsDetailView = ({id}: {id: string}) => {
       : []),
     {label: 'Reference number', value: data?.referenceNumber ?? 'N/A'},
   ]
+  const pdfSections = data ? createAssetPdfSections(data, [{title: 'Investment details', fields}]) : []
 
   return (
     <FinancialDetailViewLayout
@@ -36,6 +40,7 @@ const InvestmentsDetailView = ({id}: {id: string}) => {
       isLoading={isLoading}
       isFetching={isFetching}
       basePath='/assets/financial/investments'
+      headerActions={<DownloadRecordAsPdfButton title={data?.assetName ?? 'Investment'} sections={pdfSections} disabled={!data || isLoading || isFetching}/>}
     >
       <FinancialAssetPropertyGrid fields={fields}/>
     </FinancialDetailViewLayout>

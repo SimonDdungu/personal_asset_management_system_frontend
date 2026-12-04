@@ -1,5 +1,6 @@
 "use client"
 
+import DownloadRecordAsPdfButton from "@/src/components/ui/buttons/DownloadRecordAsPdfButton";
 import { useDeleteLiability, useGetLiability } from "@/src/hooks/liabilities/useLiabilities";
 import { formatDateTime } from "@/src/util/date_time/formatDateTime";
 import { formatLiabilityCategory } from "@/src/util/liability/formatLiabilityCategory";
@@ -10,6 +11,23 @@ import RecordDetailView from "@/src/views/shared/RecordDetailView";
 const LiabilityDetailView = ({ id }: { id: string }) => {
   const { data, isLoading, isFetching, isError } = useGetLiability(id);
   const deleteLiability = useDeleteLiability();
+  const pdfSections = data ? [{
+    title: "Liability details",
+    fields: [
+      { label: "Name", value: data.name },
+      { label: "Category", value: formatLiabilityCategory(data.category) },
+      { label: "Creditor", value: data.creditor },
+      { label: "Original amount", value: `${data.currency} ${data.originalAmount.toLocaleString()}` },
+      { label: "Outstanding amount", value: `${data.currency} ${data.outstandingAmount.toLocaleString()}` },
+      { label: "Secured", value: data.secured ? "Yes" : "No" },
+      { label: "Interest rate", value: data.interestRate == null ? "—" : `${data.interestRate}%` },
+      { label: "Start date", value: data.startDate },
+      { label: "Maturity date", value: data.maturityDate },
+      { label: "Description", value: data.description ?? "—" },
+      { label: "Created", value: data.createdAt ? formatDateTime(data.createdAt) : "—" },
+      { label: "Updated", value: data.updatedAt ? formatDateTime(data.updatedAt) : "—" },
+    ],
+  }] : [];
 
   return (
     <RecordDetailView
@@ -22,6 +40,7 @@ const LiabilityDetailView = ({ id }: { id: string }) => {
       hasError={isError}
       isDeleting={deleteLiability.isPending}
       onDelete={() => deleteLiability.mutateAsync(id).then(() => undefined)}
+      headerActions={<DownloadRecordAsPdfButton title={data?.name ?? "Liability"} sections={pdfSections} disabled={!data || isLoading || isFetching || isError}/>}
     >
       {isError ? (
         <p role="alert" className="text-sm text-red-600">Could not load this liability.</p>

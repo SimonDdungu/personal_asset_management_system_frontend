@@ -31,8 +31,9 @@ interface DetailViewLayoutProps {
     isLoading?: boolean,
     isFetching?: boolean,
     basePath?: string,
+    headerActions?: ReactNode,
 }
-const DetailViewLayout = ({assetCategory, itemId, assetName, assetUploadImageId, assetImages, assetLabel, children, currentCurrency, currentValue, updatedAt, createdAt, description, assetDocuments, assetUploadDocId,
+const DetailViewLayout = ({assetCategory, itemId, assetName, assetUploadImageId, assetImages, assetLabel, children, currentCurrency, currentValue, updatedAt, createdAt, description, assetDocuments, assetUploadDocId, headerActions,
     currentValueUpdatedAt, assetId, isLoading, isFetching, basePath}: DetailViewLayoutProps) => {
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
     const { mutateAsync: deleteAsset, isPending: isDeleting } = useDeleteAsset();
@@ -55,6 +56,7 @@ const DetailViewLayout = ({assetCategory, itemId, assetName, assetUploadImageId,
                         <span className='text-xl'>{assetCategory ?? "Asset"}</span>
                     </Link>
                     <div className='flex flex-row items-center gap-x-3'>
+                       {headerActions}
                        <BlueButton disabled={isLoading || isFetching} link={`${basePath}/${itemId}/edit`} label='Edit' icon={PencilIcon}/>
                        <WhiteButton disabled={isLoading || isFetching || isDeleting} textColor='text-red-600' label='Delete' onClick={() => setDeleteDialogOpen(true)} icon={Trash2}/>
                     </div>

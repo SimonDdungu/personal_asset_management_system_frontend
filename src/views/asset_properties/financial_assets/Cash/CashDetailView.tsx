@@ -1,11 +1,14 @@
 "use client"
+import DownloadRecordAsPdfButton from '@/src/components/ui/buttons/DownloadRecordAsPdfButton'
 import FinancialDetailViewLayout from '@/src/components/ui/layout/FinancialDetailViewLayout'
 import { useGetPhysicalCashAsset } from '@/src/hooks/asset-properties/financial-assets/physical_cash/usePhysicalCash'
+import { createAssetPdfSections } from '@/src/util/pdf/createAssetPdfSections'
 
 const CashDetailView = ({id}: {id: string}) => {
   const {data, isLoading, isFetching} = useGetPhysicalCashAsset(id)
   const documents = data?.documents?.[0]?.documents
   const documentUploadId = data?.documents?.[0]?.id
+  const pdfSections = data ? createAssetPdfSections(data) : []
 
   return (
     <FinancialDetailViewLayout
@@ -25,6 +28,7 @@ const CashDetailView = ({id}: {id: string}) => {
       isLoading={isLoading}
       isFetching={isFetching}
       basePath='/assets/financial/cash'
+      headerActions={<DownloadRecordAsPdfButton title={data?.assetName ?? 'Cash'} sections={pdfSections} disabled={!data || isLoading || isFetching}/>}
     >
       {null}
     </FinancialDetailViewLayout>

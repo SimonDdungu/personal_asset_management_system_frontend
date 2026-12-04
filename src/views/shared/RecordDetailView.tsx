@@ -26,6 +26,7 @@ interface RecordDetailViewProps {
   hasError: boolean;
   isDeleting: boolean;
   onDelete: () => Promise<void>;
+  headerActions?: ReactNode;
   children: ReactNode;
 }
 
@@ -39,6 +40,7 @@ const RecordDetailView = ({
   hasError,
   isDeleting,
   onDelete,
+  headerActions,
   children,
 }: RecordDetailViewProps) => {
   const router = useRouter();
@@ -63,6 +65,7 @@ const RecordDetailView = ({
           {title}
         </Link>
         <div className="flex items-center gap-x-3">
+          {headerActions}
           {editPath && (
             <BlueButton disabled={isLoading || isFetching || hasError} link={editPath} label="Edit" icon={Pencil} />
           )}

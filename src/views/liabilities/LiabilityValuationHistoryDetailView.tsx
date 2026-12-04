@@ -1,6 +1,7 @@
 "use client"
 
 import AssetResultsLoadingSpinner from "@/src/components/ui/loading_state/AssetResultsLoadingSpinner";
+import DownloadRecordAsPdfButton from "@/src/components/ui/buttons/DownloadRecordAsPdfButton";
 import { useGetLiabilityValuationHistory } from "@/src/hooks/liabilities/useLiabilityValuationHistory";
 import { formatDateTime } from "@/src/util/date_time/formatDateTime";
 import { formatFinancialNumber } from "@/src/views/asset_properties/financial_assets/utils/formatFinancialNumber";
@@ -8,6 +9,14 @@ import Link from "next/link";
 
 const LiabilityValuationHistoryDetailView = ({ id }: { id: string }) => {
   const { data, isLoading, isError } = useGetLiabilityValuationHistory(id);
+  const pdfSections = data ? [{
+    title: "Liability valuation details",
+    fields: [
+      { label: "Liability ID", value: data.liabilityId },
+      { label: "Outstanding amount", value: `${data.currency} ${formatFinancialNumber(data.outstandingAmount)}` },
+      { label: "Recorded at", value: formatDateTime(data.recordedAt) },
+    ],
+  }] : [];
 
   return (
     <section className="px-10 py-10">
@@ -15,9 +24,10 @@ const LiabilityValuationHistoryDetailView = ({ id }: { id: string }) => {
         Back to Liability Valuation History
       </Link>
       <div className="rounded-lg border bg-white p-8">
-        <h1 className="mb-5 border-b pb-4 text-2xl font-medium">
-          {data?.liabilityName ?? "Liability valuation"}
-        </h1>
+        <div className="mb-5 flex items-center justify-between border-b pb-4">
+          <h1 className="text-2xl font-medium">{data?.liabilityName ?? "Liability valuation"}</h1>
+          <DownloadRecordAsPdfButton title={data?.liabilityName ?? "Liability valuation"} sections={pdfSections} disabled={!data || isLoading || isError}/>
+        </div>
         {isError ? (
           <p role="alert" className="text-sm text-red-600">Could not load this liability valuation record.</p>
         ) : isLoading ? (

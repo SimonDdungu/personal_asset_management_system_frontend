@@ -1,5 +1,6 @@
 "use client"
 
+import DownloadRecordAsPdfButton from "@/src/components/ui/buttons/DownloadRecordAsPdfButton";
 import { useDeleteLiabilityPayment, useGetLiabilityPayment } from "@/src/hooks/liabilities/useLiabilities";
 import { formatDateTime } from "@/src/util/date_time/formatDateTime";
 import RecordDetailView from "@/src/views/shared/RecordDetailView";
@@ -7,6 +8,17 @@ import RecordDetailView from "@/src/views/shared/RecordDetailView";
 const LiabilityPaymentDetailView = ({ id }: { id: string }) => {
   const { data, isLoading, isFetching, isError } = useGetLiabilityPayment(id);
   const deletePayment = useDeleteLiabilityPayment();
+  const pdfSections = data ? [{
+    title: "Payment details",
+    fields: [
+      { label: "Payment date", value: data.paymentDate ? formatDateTime(data.paymentDate) : "—" },
+      { label: "Amount paid", value: data.amountPaid.toLocaleString() },
+      { label: "Liability ID", value: data.liabilityId },
+      { label: "Schedule ID", value: data.paymentScheduleId },
+      { label: "Reference", value: data.reference },
+      { label: "Created", value: data.createdAt ? formatDateTime(data.createdAt) : "—" },
+    ],
+  }] : [];
 
   return (
     <RecordDetailView
@@ -18,6 +30,7 @@ const LiabilityPaymentDetailView = ({ id }: { id: string }) => {
       hasError={isError}
       isDeleting={deletePayment.isPending}
       onDelete={() => deletePayment.mutateAsync(id).then(() => undefined)}
+      headerActions={<DownloadRecordAsPdfButton title={data?.reference ?? "Payment"} sections={pdfSections} disabled={!data || isLoading || isFetching || isError}/>}
     >
       {isError ? (
         <p role="alert" className="text-sm text-red-600">Could not load this payment.</p>
