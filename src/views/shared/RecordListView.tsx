@@ -1,14 +1,14 @@
 "use client"
 
-import { BlueButton } from "@/src/components/ui";
+import { BlueButton, GreenButton } from "@/src/components/ui";
 import AssetResultsLoadingSpinner from "@/src/components/ui/loading_state/AssetResultsLoadingSpinner";
 import Pagination from "@/src/components/ui/pagination/Pagination";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { flexRender } from "@tanstack/react-table";
 import { getCoreRowModel, LegacyColumnDef, useLegacyTable } from "@tanstack/react-table/legacy";
-import { CircleX, Plus } from "lucide-react";
+import { CircleX, Download, Plus } from "lucide-react";
 import Link from "next/link";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 
 interface RecordListViewProps<T extends { id: string }> {
   title: string;
@@ -23,6 +23,8 @@ interface RecordListViewProps<T extends { id: string }> {
   onPageChange: (page: number) => void;
   filters: ReactNode;
   error?: boolean;
+  onExport?: () => Promise<void>;
+  exportErrorMessage?: string;
 }
 
 const RecordListView = <T extends { id: string }>({
@@ -38,7 +40,10 @@ const RecordListView = <T extends { id: string }>({
   onPageChange,
   filters,
   error,
+  onExport,
+  exportErrorMessage,
 }: RecordListViewProps<T>) => {
+  const [isExporting, setIsExporting] = useState(false);
   const actionsColumn: LegacyColumnDef<T> = {
     id: "actions",
     header: "Actions",
@@ -54,13 +59,38 @@ const RecordListView = <T extends { id: string }>({
     getCoreRowModel: getCoreRowModel(),
   });
 
+  const exportRecords = async () => {
+    if (!onExport) return;
+
+    setIsExporting(true);
+    try {
+      await onExport();
+    } catch (exportError) {
+      console.error(`Failed to export ${title.toLowerCase()} as Excel.`, exportError);
+      window.alert(exportErrorMessage ?? `Unable to download ${title.toLowerCase()}. Please try again.`);
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   return (
     <section className="px-10 py-10">
       <div className="mb-5 flex items-center justify-between border-b pb-3">
         <h1 className="text-xl">All {title}</h1>
-        {createPath && createLabel && (
-          <BlueButton link={createPath} label={createLabel} icon={Plus} />
-        )}
+        <div className="flex items-center gap-3">
+          {onExport && (
+            <GreenButton
+              label={isExporting ? "Preparing Excel..." : "Download as Excel"}
+              icon={Download}
+              onClick={exportRecords}
+              disabled={isLoading || isFetching || isExporting || error || !data?.totalElements}
+              button
+            />
+          )}
+          {createPath && createLabel && (
+            <BlueButton link={createPath} label={createLabel} icon={Plus} />
+          )}
+        </div>
       </div>
 
       <div className="mb-5 rounded-lg border bg-white p-5">

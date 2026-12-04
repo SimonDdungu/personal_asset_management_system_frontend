@@ -1,5 +1,5 @@
 "use client"
-import { BlueButton, TextSearchInput, WhiteButton } from '@/src/components/ui';
+import { BlueButton, GreenButton, TextSearchInput, WhiteButton } from '@/src/components/ui';
 import NumberSearchInput from '@/src/components/ui/input/NumberSearchInput';
 import AssetResultsLoadingSpinner from '@/src/components/ui/loading_state/AssetResultsLoadingSpinner';
 import Pagination from '@/src/components/ui/pagination/Pagination';
@@ -11,7 +11,7 @@ import { PaginatedResponse } from '@/src/interfaces/pagination/pagination-respon
 import { RealEstateAssetFilters } from '@/src/interfaces/search_filters/physical/realEstate_SearchFilters';
 import api from '@/src/lib/api';
 import { CircleX, Download, Search } from 'lucide-react';
-import ExcelJS from 'exceljs';
+import { downloadPaginatedExcel } from '@/src/util/excel/downloadPaginatedExcel';
 import { useState } from 'react';
 import RealEstateCard from './components/RealEstateCard';
 
@@ -51,70 +51,38 @@ const RealEstateView = () => {
 
       setIsExporting(true);
       try {
-        const firstPage = await api.get<PaginatedResponse<RealEstateSearchResponse>>(
-          API_ENDPOINTS.ASSETS.PROPERTIES.PHYSICAL.REAL_ESTATE,
-          { params: { ...appliedFilters, page: 0, size: data.size } }
-        );
-        const assets = [...firstPage.data.content];
-
-        for (let currentPage = 1; currentPage < firstPage.data.totalPages; currentPage += 1) {
-          const response = await api.get<PaginatedResponse<RealEstateSearchResponse>>(
-            API_ENDPOINTS.ASSETS.PROPERTIES.PHYSICAL.REAL_ESTATE,
-            { params: { ...appliedFilters, page: currentPage, size: firstPage.data.size } }
-          );
-          assets.push(...response.data.content);
-        }
-
-        const workbook = new ExcelJS.Workbook();
-        const worksheet = workbook.addWorksheet('Real Estate Records');
-        type ExportColumnKey = Exclude<keyof RealEstateSearchResponse, 'image'>;
-        const columns: { header: string; key: ExportColumnKey; width: number }[] = [
-          { header: 'ID', key: 'id', width: 38 },
-          { header: 'Asset ID', key: 'assetId', width: 38 },
-          { header: 'Asset Name', key: 'assetName', width: 28 },
-          { header: 'Address', key: 'address', width: 36 },
-          { header: 'Bedrooms', key: 'numberBedrooms', width: 12 },
-          { header: 'Bathrooms', key: 'numberBathrooms', width: 12 },
-          { header: 'Units', key: 'numberUnits', width: 12 },
-          { header: 'Property Size', key: 'propertySize', width: 16 },
-          { header: 'Property Size Unit', key: 'propertySizeUnit', width: 20 },
-          { header: 'Currency', key: 'currency', width: 12 },
-          { header: 'Current Value', key: 'currentValue', width: 18 },
-        ];
-
-        worksheet.addRow(['Real Estate Records']);
-        worksheet.mergeCells(1, 1, 1, columns.length);
-        worksheet.getCell(1, 1).font = { bold: true, size: 16 };
-        worksheet.getCell(1, 1).alignment = { horizontal: 'center' };
-        worksheet.addRow(columns.map(({ header }) => header));
-
-        const headerRow = worksheet.getRow(2);
-        headerRow.font = { bold: true };
-        headerRow.alignment = { horizontal: 'center' };
-        worksheet.autoFilter = {
-          from: { row: 2, column: 1 },
-          to: { row: 2, column: columns.length },
-        };
-        worksheet.views = [{ state: 'frozen', ySplit: 2 }];
-        worksheet.columns = columns.map(({ key, width }) => ({ key, width }));
-        assets.forEach((asset) => {
-          worksheet.addRow(columns.map(({ key }) => (
-            key === 'propertySizeUnit'
-              ? asset.propertySizeUnit ? propertySizeUnitLabels[asset.propertySizeUnit] ?? asset.propertySizeUnit : ''
-              : asset[key] ?? ''
-          )));
+        await downloadPaginatedExcel<RealEstateSearchResponse>({
+          title: 'Real Estate Records',
+          sheetName: 'Real Estate Records',
+          fileName: 'real-estate-records.xlsx',
+          pageSize: data.size,
+          columns: [
+            { header: 'ID', width: 38, getValue: (asset) => asset.id },
+            { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
+            { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
+            { header: 'Address', width: 36, getValue: (asset) => asset.address },
+            { header: 'Bedrooms', width: 12, getValue: (asset) => asset.numberBedrooms },
+            { header: 'Bathrooms', width: 12, getValue: (asset) => asset.numberBathrooms },
+            { header: 'Units', width: 12, getValue: (asset) => asset.numberUnits },
+            { header: 'Property Size', width: 16, getValue: (asset) => asset.propertySize },
+            {
+              header: 'Property Size Unit',
+              width: 20,
+              getValue: (asset) => asset.propertySizeUnit
+                ? propertySizeUnitLabels[asset.propertySizeUnit] ?? asset.propertySizeUnit
+                : '',
+            },
+            { header: 'Currency', width: 12, getValue: (asset) => asset.currency },
+            { header: 'Current Value', width: 18, getValue: (asset) => asset.currentValue },
+          ],
+          fetchPage: async (requestedPage, size) => {
+            const response = await api.get<PaginatedResponse<RealEstateSearchResponse>>(
+              API_ENDPOINTS.ASSETS.PROPERTIES.PHYSICAL.REAL_ESTATE,
+              { params: { ...appliedFilters, page: requestedPage, size } }
+            );
+            return response.data;
+          },
         });
-
-        const buffer = await workbook.xlsx.writeBuffer();
-        const file = new Blob([buffer], {
-          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        });
-        const url = URL.createObjectURL(file);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'real-estate-records.xlsx';
-        link.click();
-        window.setTimeout(() => URL.revokeObjectURL(url), 0);
       } catch (exportError) {
         console.error('Failed to download Real Estate records as Excel.', exportError);
         window.alert('Unable to download Real Estate records. Please try again.');
@@ -166,7 +134,7 @@ const RealEstateView = () => {
           <div className='flex items-center justify-between gap-x-5'>
             <span>Results: {data?.totalElements ?? "0"}</span>
             <div className='flex items-center gap-x-3'>
-              <WhiteButton
+              <GreenButton
                 label={isExporting ? 'Preparing Excel...' : 'Download as Excel'}
                 icon={Download}
                 onClick={downloadExcel}

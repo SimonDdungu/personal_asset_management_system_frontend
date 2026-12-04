@@ -1,8 +1,12 @@
 "use client"
 import { LegacyColumnDef } from '@tanstack/react-table/legacy'
+import { API_ENDPOINTS } from '@/src/constants/endpoints/apiEndpoints'
 import { useGetBankAccountAssets } from '@/src/hooks/asset-properties/financial-assets/bank_account/useBankAccount'
 import { BankAccountSearchResponse } from '@/src/interfaces/asset_properties/financial/bankAccountTypes'
+import { PaginatedResponse } from '@/src/interfaces/pagination/pagination-response'
 import { BankAccountAssetFilters } from '@/src/interfaces/search_filters/financial/bankAccount_SearchFilters'
+import api from '@/src/lib/api'
+import { DownloadPaginatedExcelOptions } from '@/src/util/excel/downloadPaginatedExcel'
 import FinancialAssetListView, { FinancialAssetSearchField } from '../components/FinancialAssetListView'
 import { useFinancialAssetFilters } from '../features/useFinancialAssetFilters'
 import { formatFinancialNumber, formatOptionalFinancialNumber } from '../utils/formatFinancialNumber'
@@ -37,6 +41,29 @@ const BankAccountsView = () => {
   } = useFinancialAssetFilters<BankAccountAssetFilters>()
   const { data, isLoading, isFetching } = useGetBankAccountAssets({...appliedFilters, page})
 
+  const exportOptions: DownloadPaginatedExcelOptions<BankAccountSearchResponse> = {
+    title: 'Bank Account Records',
+    sheetName: 'Bank Accounts',
+    fileName: 'bank-account-records.xlsx',
+    pageSize: data?.size ?? 10,
+    columns: [
+      { header: 'ID', width: 38, getValue: (asset) => asset.id },
+      { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
+      { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
+      { header: 'Bank', width: 24, getValue: (asset) => asset.bank },
+      { header: 'Interest Rate (%)', width: 16, getValue: (asset) => asset.interestRate },
+      { header: 'Currency', width: 12, getValue: (asset) => asset.currency },
+      { header: 'Current Balance', width: 20, getValue: (asset) => asset.currentBalance },
+    ],
+    fetchPage: async (requestedPage, size) => {
+      const response = await api.get<PaginatedResponse<BankAccountSearchResponse>>(
+        API_ENDPOINTS.ASSETS.PROPERTIES.FINANCIAL.BANK_ACCOUNTS,
+        { params: { ...appliedFilters, page: requestedPage, size } }
+      )
+      return response.data
+    },
+  }
+
   const fields: FinancialAssetSearchField[] = [
     {kind: 'text', name: 'assetName', label: 'Asset Name', placeholder: 'Enter asset name', value: searchFilters.assetName ?? '', onChange: (value) => handleFilterChange('assetName', value)},
     {kind: 'text', name: 'bank', label: 'Bank', placeholder: 'Enter bank', value: searchFilters.bank ?? '', onChange: (value) => handleFilterChange('bank', value)},
@@ -63,6 +90,7 @@ const BankAccountsView = () => {
       onPageChange={setPage}
       onSearch={searchRecords}
       onClear={clearFilters}
+      exportOptions={exportOptions}
     />
   )
 }

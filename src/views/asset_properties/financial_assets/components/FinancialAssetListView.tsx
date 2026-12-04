@@ -1,11 +1,13 @@
 "use client"
 import { LegacyColumnDef } from '@tanstack/react-table/legacy'
-import { BlueButton, TextSearchInput, WhiteButton } from '@/src/components/ui'
+import { useState } from 'react'
+import { BlueButton, GreenButton, TextSearchInput, WhiteButton } from '@/src/components/ui'
 import NumberSearchInput from '@/src/components/ui/input/NumberSearchInput'
 import AssetResultsLoadingSpinner from '@/src/components/ui/loading_state/AssetResultsLoadingSpinner'
 import Pagination from '@/src/components/ui/pagination/Pagination'
 import { PaginatedResponse } from '@/src/interfaces/pagination/pagination-response'
-import { CircleX, Search } from 'lucide-react'
+import { CircleX, FileSpreadsheet, Search } from 'lucide-react'
+import { DownloadPaginatedExcelOptions, downloadPaginatedExcel } from '@/src/util/excel/downloadPaginatedExcel'
 import FinancialAssetsTable, { FinancialAssetTableRow } from './FinancialAssetsTable'
 
 export interface FinancialAssetSearchField {
@@ -29,6 +31,7 @@ interface FinancialAssetListViewProps<TData extends FinancialAssetTableRow> {
   onPageChange: (page: number) => void
   onSearch: () => void
   onClear: () => void
+  exportOptions: DownloadPaginatedExcelOptions<TData>
 }
 
 const FinancialAssetListView = <TData extends FinancialAssetTableRow>({
@@ -43,7 +46,25 @@ const FinancialAssetListView = <TData extends FinancialAssetTableRow>({
   onPageChange,
   onSearch,
   onClear,
-}: FinancialAssetListViewProps<TData>) => (
+  exportOptions,
+}: FinancialAssetListViewProps<TData>) => {
+  const [isExporting, setIsExporting] = useState(false)
+  const [exportError, setExportError] = useState('')
+
+  const handleExport = async () => {
+    setIsExporting(true)
+    setExportError('')
+    try {
+      await downloadPaginatedExcel(exportOptions)
+    } catch (error) {
+      console.error(`Failed to download ${title} as Excel.`, error)
+      setExportError(`Unable to download ${title}. Please try again.`)
+    } finally {
+      setIsExporting(false)
+    }
+  }
+
+  return (
   <div className='px-10 py-10'>
     <h1 className='mb-2 pb-2 border-b'>All {title}</h1>
 
@@ -73,10 +94,18 @@ const FinancialAssetListView = <TData extends FinancialAssetTableRow>({
       <div className='flex items-center justify-between gap-x-5'>
         <span>Results: {data?.totalElements ?? '0'}</span>
         <div className='flex items-center gap-x-3'>
+          <GreenButton
+            label={isExporting ? 'Preparing Excel...' : 'Download as Excel'}
+            icon={FileSpreadsheet}
+            onClick={handleExport}
+            disabled={isLoading || isFetching || isExporting || !data?.totalElements}
+            button
+          />
           <BlueButton label='Search' icon={Search} onClick={onSearch}/>
           <WhiteButton label='Clear' onClick={onClear}/>
         </div>
       </div>
+      {exportError && <p className='mt-2 text-sm text-red-600' role='alert'>{exportError}</p>}
     </div>
 
     <div className='relative pt-4'>
@@ -106,6 +135,7 @@ const FinancialAssetListView = <TData extends FinancialAssetTableRow>({
       }
     </div>
   </div>
-)
+  )
+}
 
 export default FinancialAssetListView

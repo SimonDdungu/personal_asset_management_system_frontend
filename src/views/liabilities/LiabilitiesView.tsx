@@ -10,10 +10,14 @@ import { liabilityCategories } from "@/src/constants/liability_options/liability
 import { LiabilitySearchFilter } from "@/src/interfaces/liability/liabilitySearchFilters";
 import { PaginationFilters } from "@/src/interfaces/pagination/paginationFilters";
 import { LiabilitySearchResponse } from "@/src/interfaces/liability/liabilityTypes";
+import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { useGetLiabilities } from "@/src/hooks/liabilities/useLiabilities";
 import { formatFinancialNumber } from "@/src/views/asset_properties/financial_assets/utils/formatFinancialNumber";
 import { formatLiabilityCategory } from "@/src/util/liability/formatLiabilityCategory";
 import RecordListView from "@/src/views/shared/RecordListView";
+import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import api from "@/src/lib/api";
+import { downloadPaginatedExcel } from "@/src/util/excel/downloadPaginatedExcel";
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -52,6 +56,32 @@ const LiabilitiesView = () => {
     setFilters({ page: 0, size: 10 });
   };
 
+  const exportLiabilities = async () => {
+    await downloadPaginatedExcel<LiabilitySearchResponse>({
+      title: "Liabilities",
+      sheetName: "Liabilities",
+      fileName: "liabilities.xlsx",
+      pageSize: data?.size ?? filters.size ?? 10,
+      columns: [
+        { header: "Name", width: 28, getValue: (liability) => liability.name },
+        { header: "Creditor", width: 28, getValue: (liability) => liability.creditor },
+        { header: "Category", width: 24, getValue: (liability) => formatLiabilityCategory(liability.category) },
+        { header: "Currency", width: 12, getValue: (liability) => liability.currency },
+        { header: "Original amount", width: 18, getValue: (liability) => formatFinancialNumber(liability.originalAmount) },
+        { header: "Outstanding amount", width: 20, getValue: (liability) => formatFinancialNumber(liability.outstandingAmount) },
+        { header: "Secured", width: 12, getValue: (liability) => liability.secured ? "Yes" : "No" },
+        { header: "Maturity date", width: 18, getValue: (liability) => liability.maturityDate ?? "—" },
+      ],
+      fetchPage: async (page, size) => {
+        const response = await api.get<PaginatedResponse<LiabilitySearchResponse>>(
+          API_ENDPOINTS.LIABILITIES.BASE,
+          { params: { ...filters, page, size } },
+        );
+        return response.data;
+      },
+    });
+  };
+
   return (
     <RecordListView
       title="Liabilities"
@@ -63,6 +93,8 @@ const LiabilitiesView = () => {
       isLoading={isLoading}
       isFetching={isFetching}
       error={isError}
+      onExport={exportLiabilities}
+      exportErrorMessage="Unable to download liabilities. Please try again."
       page={filters.page ?? 0}
       onPageChange={(page) => setFilters((current) => ({ ...current, page }))}
       filters={

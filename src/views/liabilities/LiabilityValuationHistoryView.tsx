@@ -10,9 +10,13 @@ import {
 } from "@/src/interfaces/liability/liabilityTypes";
 import { LiabilityValuationHistorySearchFilter } from "@/src/interfaces/liability/liabilitySearchFilters";
 import { PaginationFilters } from "@/src/interfaces/pagination/paginationFilters";
+import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { formatDateTime } from "@/src/util/date_time/formatDateTime";
 import { formatFinancialNumber } from "@/src/views/asset_properties/financial_assets/utils/formatFinancialNumber";
 import RecordListView from "@/src/views/shared/RecordListView";
+import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import api from "@/src/lib/api";
+import { downloadPaginatedExcel } from "@/src/util/excel/downloadPaginatedExcel";
 import { Search } from "lucide-react";
 import { useState } from "react";
 
@@ -38,6 +42,29 @@ const LiabilityValuationHistoryView = () => {
     setFilters({ page: 0, size: 10 });
   };
 
+  const exportValuationHistory = async () => {
+    await downloadPaginatedExcel<LiabilityValuationHistorySearchResponse>({
+      title: "Liability Valuation History",
+      sheetName: "Valuation History",
+      fileName: "liability-valuation-history.xlsx",
+      pageSize: data?.size ?? filters.size ?? 10,
+      columns: [
+        { header: "Liability", width: 28, getValue: (history) => history.liabilityName },
+        { header: "Currency", width: 12, getValue: (history) => history.currency },
+        { header: "Outstanding amount", width: 20, getValue: (history) => formatFinancialNumber(history.outstandingAmount) },
+        { header: "Recorded", width: 22, getValue: (history) => formatDateTime(history.recordedAt) },
+        { header: "Liability ID", width: 38, getValue: (history) => history.liabilityId },
+      ],
+      fetchPage: async (page, size) => {
+        const response = await api.get<PaginatedResponse<LiabilityValuationHistorySearchResponse>>(
+          API_ENDPOINTS.LIABILITIES.VALUATION_HISTORY,
+          { params: { ...filters, page, size } },
+        );
+        return response.data;
+      },
+    });
+  };
+
   return (
     <RecordListView
       title="Liability Valuation History"
@@ -47,6 +74,8 @@ const LiabilityValuationHistoryView = () => {
       isLoading={isLoading}
       isFetching={isFetching}
       error={isError}
+      onExport={exportValuationHistory}
+      exportErrorMessage="Unable to download liability valuation history. Please try again."
       page={filters.page ?? 0}
       onPageChange={(page) => setFilters((current) => ({ ...current, page }))}
       filters={

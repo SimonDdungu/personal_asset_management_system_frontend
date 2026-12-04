@@ -1,8 +1,12 @@
 "use client"
 import { LegacyColumnDef } from '@tanstack/react-table/legacy'
+import { API_ENDPOINTS } from '@/src/constants/endpoints/apiEndpoints'
 import { useGetInvestmentAssets } from '@/src/hooks/asset-properties/financial-assets/investment/useInvestment'
 import { InvestmentSearchResponse } from '@/src/interfaces/asset_properties/financial/investmentTypes'
+import { PaginatedResponse } from '@/src/interfaces/pagination/pagination-response'
 import { InvestmentAssetFilters } from '@/src/interfaces/search_filters/financial/investment_SearchFilters'
+import api from '@/src/lib/api'
+import { DownloadPaginatedExcelOptions } from '@/src/util/excel/downloadPaginatedExcel'
 import FinancialAssetListView, { FinancialAssetSearchField } from '../components/FinancialAssetListView'
 import { useFinancialAssetFilters } from '../features/useFinancialAssetFilters'
 import { formatFinancialNumber, formatOptionalFinancialNumber } from '../utils/formatFinancialNumber'
@@ -42,6 +46,30 @@ const InvestmentsView = () => {
   } = useFinancialAssetFilters<InvestmentAssetFilters>()
   const { data, isLoading, isFetching } = useGetInvestmentAssets({...appliedFilters, page})
 
+  const exportOptions: DownloadPaginatedExcelOptions<InvestmentSearchResponse> = {
+    title: 'Investment Records',
+    sheetName: 'Investments',
+    fileName: 'investment-records.xlsx',
+    pageSize: data?.size ?? 10,
+    columns: [
+      { header: 'ID', width: 38, getValue: (asset) => asset.id },
+      { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
+      { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
+      { header: 'Quantity', width: 16, getValue: (asset) => asset.quantity },
+      { header: 'Institution', width: 24, getValue: (asset) => asset.institution },
+      { header: 'Interest Rate (%)', width: 16, getValue: (asset) => asset.interestRate },
+      { header: 'Currency', width: 12, getValue: (asset) => asset.currency },
+      { header: 'Current Value', width: 20, getValue: (asset) => asset.currentValue },
+    ],
+    fetchPage: async (requestedPage, size) => {
+      const response = await api.get<PaginatedResponse<InvestmentSearchResponse>>(
+        API_ENDPOINTS.ASSETS.PROPERTIES.FINANCIAL.INVESTMENT,
+        { params: { ...appliedFilters, page: requestedPage, size } }
+      )
+      return response.data
+    },
+  }
+
   const fields: FinancialAssetSearchField[] = [
     {kind: 'text', name: 'assetName', label: 'Asset Name', placeholder: 'Enter asset name', value: searchFilters.assetName ?? '', onChange: (value) => handleFilterChange('assetName', value)},
     {kind: 'number', name: 'minQuantity', label: 'Minimum Quantity', placeholder: 'Minimum quantity', value: searchFilters.minQuantity ?? '', onChange: (value) => handleFilterChange('minQuantity', value)},
@@ -68,6 +96,7 @@ const InvestmentsView = () => {
       onPageChange={setPage}
       onSearch={searchRecords}
       onClear={clearFilters}
+      exportOptions={exportOptions}
     />
   )
 }

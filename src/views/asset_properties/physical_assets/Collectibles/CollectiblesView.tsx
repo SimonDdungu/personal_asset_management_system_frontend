@@ -1,11 +1,16 @@
 "use client"
-import { BlueButton, TextSearchInput, WhiteButton } from '@/src/components/ui';
+import { BlueButton, GreenButton, TextSearchInput, WhiteButton } from '@/src/components/ui';
 import NumberSearchInput from '@/src/components/ui/input/NumberSearchInput';
 import AssetResultsLoadingSpinner from '@/src/components/ui/loading_state/AssetResultsLoadingSpinner';
 import Pagination from '@/src/components/ui/pagination/Pagination';
+import { API_ENDPOINTS } from '@/src/constants/endpoints/apiEndpoints';
 import { useGetCollectiblesValuablesAssets } from '@/src/hooks/asset-properties/physical-assets/collectibles_valuables/useCollectiblesValuables';
+import { CollectiblesValuablesSearchResponse } from '@/src/interfaces/asset_properties/physical/collectiblesValuablesTypes';
+import { PaginatedResponse } from '@/src/interfaces/pagination/pagination-response';
 import { CollectiblesValuablesAssetFilters } from '@/src/interfaces/search_filters/physical/collectiblesValuables_SearchFilters';
-import { CircleX, Search } from 'lucide-react';
+import api from '@/src/lib/api';
+import { CircleX, Download, Search } from 'lucide-react';
+import { downloadPaginatedExcel } from '@/src/util/excel/downloadPaginatedExcel';
 import { useState } from 'react';
 import CollectiblesCard from './components/CollectiblesCard';
 
@@ -14,6 +19,7 @@ const CollectiblesView = () => {
     const [appliedFilters, setAppliedFilters] = useState<CollectiblesValuablesAssetFilters>({});
     const [page, setPage] = useState(0);
     const { data, isLoading, isFetching } = useGetCollectiblesValuablesAssets({...appliedFilters, page});
+    const [isExporting, setIsExporting] = useState(false);
 
     const handleFilterChange = (key: keyof CollectiblesValuablesAssetFilters, value: string | number | undefined) => {
       setSearchFilters((prev) => ({ ...prev, [key]: value }));
@@ -37,6 +43,43 @@ const CollectiblesView = () => {
       if (Object.keys(appliedFilters).length > 0) setAppliedFilters({});
     };
 
+    const downloadExcel = async () => {
+      if (!data?.totalElements) return;
+
+      setIsExporting(true);
+      try {
+        await downloadPaginatedExcel<CollectiblesValuablesSearchResponse>({
+          title: 'Collectibles Records',
+          sheetName: 'Collectibles Records',
+          fileName: 'collectibles-records.xlsx',
+          pageSize: data.size,
+          columns: [
+            { header: 'ID', width: 38, getValue: (asset) => asset.id },
+            { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
+            { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
+            { header: 'Creator', width: 24, getValue: (asset) => asset.creator },
+            { header: 'Serial Number', width: 24, getValue: (asset) => asset.serialNumber },
+            { header: 'Material', width: 20, getValue: (asset) => asset.material },
+            { header: 'Year', width: 12, getValue: (asset) => asset.year },
+            { header: 'Currency', width: 12, getValue: (asset) => asset.currency },
+            { header: 'Current Value', width: 18, getValue: (asset) => asset.currentValue },
+          ],
+          fetchPage: async (requestedPage, size) => {
+            const response = await api.get<PaginatedResponse<CollectiblesValuablesSearchResponse>>(
+              API_ENDPOINTS.ASSETS.PROPERTIES.PHYSICAL.COLLECTIABLES,
+              { params: { ...appliedFilters, page: requestedPage, size } }
+            );
+            return response.data;
+          },
+        });
+      } catch (exportError) {
+        console.error('Failed to download Collectibles records as Excel.', exportError);
+        window.alert('Unable to download Collectibles records. Please try again.');
+      } finally {
+        setIsExporting(false);
+      }
+    };
+
   return (
     <div className='px-10 py-10'>
         <h1 className='mb-2 pb-2 border-b'>All Collectibles</h1>
@@ -57,6 +100,13 @@ const CollectiblesView = () => {
           <div className='flex items-center justify-between gap-x-5'>
             <span>Results: {data?.totalElements ?? "0"}</span>
             <div className='flex items-center gap-x-3'>
+              <GreenButton
+                label={isExporting ? 'Preparing Excel...' : 'Download as Excel'}
+                icon={Download}
+                onClick={downloadExcel}
+                disabled={isLoading || isFetching || isExporting || !data?.totalElements}
+                button
+              />
               <BlueButton label='Search' icon={Search} onClick={searchRecords}/>
               <WhiteButton label='Clear' onClick={clearFilters}/>
             </div>

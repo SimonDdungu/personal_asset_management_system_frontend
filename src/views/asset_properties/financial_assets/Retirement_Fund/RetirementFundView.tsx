@@ -1,8 +1,12 @@
 "use client"
 import { LegacyColumnDef } from '@tanstack/react-table/legacy'
+import { API_ENDPOINTS } from '@/src/constants/endpoints/apiEndpoints'
 import { useGetRetirementFundAssets } from '@/src/hooks/asset-properties/financial-assets/retirement_fund/useRetirementFund'
 import { RetirementFundSearchResponse } from '@/src/interfaces/asset_properties/financial/retirementFundTypes'
+import { PaginatedResponse } from '@/src/interfaces/pagination/pagination-response'
 import { RetirementFundAssetFilters } from '@/src/interfaces/search_filters/financial/retirementFund_SearchFilters'
+import api from '@/src/lib/api'
+import { DownloadPaginatedExcelOptions } from '@/src/util/excel/downloadPaginatedExcel'
 import FinancialAssetListView, { FinancialAssetSearchField } from '../components/FinancialAssetListView'
 import { useFinancialAssetFilters } from '../features/useFinancialAssetFilters'
 import { formatFinancialNumber } from '../utils/formatFinancialNumber'
@@ -30,6 +34,28 @@ const RetirementFundView = () => {
   } = useFinancialAssetFilters<RetirementFundAssetFilters>()
   const { data, isLoading, isFetching } = useGetRetirementFundAssets({...appliedFilters, page})
 
+  const exportOptions: DownloadPaginatedExcelOptions<RetirementFundSearchResponse> = {
+    title: 'Retirement Fund Records',
+    sheetName: 'Retirement Funds',
+    fileName: 'retirement-fund-records.xlsx',
+    pageSize: data?.size ?? 10,
+    columns: [
+      { header: 'ID', width: 38, getValue: (asset) => asset.id },
+      { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
+      { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
+      { header: 'Provider', width: 24, getValue: (asset) => asset.provider },
+      { header: 'Currency', width: 12, getValue: (asset) => asset.currency },
+      { header: 'Current Value', width: 20, getValue: (asset) => asset.currentValue },
+    ],
+    fetchPage: async (requestedPage, size) => {
+      const response = await api.get<PaginatedResponse<RetirementFundSearchResponse>>(
+        API_ENDPOINTS.ASSETS.PROPERTIES.FINANCIAL.RETIREMENT_FUND,
+        { params: { ...appliedFilters, page: requestedPage, size } }
+      )
+      return response.data
+    },
+  }
+
   const fields: FinancialAssetSearchField[] = [
     {kind: 'text', name: 'assetName', label: 'Asset Name', placeholder: 'Enter asset name', value: searchFilters.assetName ?? '', onChange: (value) => handleFilterChange('assetName', value)},
     {kind: 'text', name: 'provider', label: 'Provider', placeholder: 'Enter provider', value: searchFilters.provider ?? '', onChange: (value) => handleFilterChange('provider', value)},
@@ -51,6 +77,7 @@ const RetirementFundView = () => {
       onPageChange={setPage}
       onSearch={searchRecords}
       onClear={clearFilters}
+      exportOptions={exportOptions}
     />
   )
 }

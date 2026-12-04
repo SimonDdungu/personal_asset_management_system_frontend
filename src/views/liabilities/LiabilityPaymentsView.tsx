@@ -8,8 +8,12 @@ import { useGetLiabilityPayments } from "@/src/hooks/liabilities/useLiabilities"
 import { LiabilityPaymentSearchFilter } from "@/src/interfaces/liability/liabilitySearchFilters";
 import { LiabilityPaymentSearchResponse } from "@/src/interfaces/liability/liabilityTypes";
 import { PaginationFilters } from "@/src/interfaces/pagination/paginationFilters";
+import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { formatDateTime } from "@/src/util/date_time/formatDateTime";
 import RecordListView from "@/src/views/shared/RecordListView";
+import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import api from "@/src/lib/api";
+import { downloadPaginatedExcel } from "@/src/util/excel/downloadPaginatedExcel";
 import { Search } from "lucide-react";
 import { useState } from "react";
 
@@ -36,6 +40,29 @@ const LiabilityPaymentsView = () => {
     setFilters({ page: 0, size: 10 });
   };
 
+  const exportPayments = async () => {
+    await downloadPaginatedExcel<LiabilityPaymentSearchResponse>({
+      title: "Liability Payments",
+      sheetName: "Liability Payments",
+      fileName: "liability-payments.xlsx",
+      pageSize: data?.size ?? filters.size ?? 10,
+      columns: [
+        { header: "Payment date", width: 22, getValue: (payment) => formatDateTime(payment.paymentDate) },
+        { header: "Amount paid", width: 18, getValue: (payment) => payment.amountPaid.toLocaleString() },
+        { header: "Reference", width: 28, getValue: (payment) => payment.reference ?? "—" },
+        { header: "Liability ID", width: 38, getValue: (payment) => payment.liabilityId },
+        { header: "Payment schedule ID", width: 38, getValue: (payment) => payment.paymentScheduleId ?? "—" },
+      ],
+      fetchPage: async (page, size) => {
+        const response = await api.get<PaginatedResponse<LiabilityPaymentSearchResponse>>(
+          API_ENDPOINTS.LIABILITIES.PAYMENTS,
+          { params: { ...filters, page, size } },
+        );
+        return response.data;
+      },
+    });
+  };
+
   return (
     <RecordListView
       title="Liability Payments"
@@ -45,6 +72,8 @@ const LiabilityPaymentsView = () => {
       isLoading={isLoading}
       isFetching={isFetching}
       error={isError}
+      onExport={exportPayments}
+      exportErrorMessage="Unable to download liability payments. Please try again."
       page={filters.page ?? 0}
       onPageChange={(page) => setFilters((current) => ({ ...current, page }))}
       filters={

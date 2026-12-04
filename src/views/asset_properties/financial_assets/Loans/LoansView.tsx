@@ -1,8 +1,12 @@
 "use client"
 import { LegacyColumnDef } from '@tanstack/react-table/legacy'
+import { API_ENDPOINTS } from '@/src/constants/endpoints/apiEndpoints'
 import { useGetLoansAssets } from '@/src/hooks/asset-properties/financial-assets/loans/useLoans'
 import { LoansSearchResponse } from '@/src/interfaces/asset_properties/financial/loansTypes'
+import { PaginatedResponse } from '@/src/interfaces/pagination/pagination-response'
 import { LoansAssetFilters } from '@/src/interfaces/search_filters/financial/loans_SearchFilters'
+import api from '@/src/lib/api'
+import { DownloadPaginatedExcelOptions } from '@/src/util/excel/downloadPaginatedExcel'
 import FinancialAssetListView, { FinancialAssetSearchField } from '../components/FinancialAssetListView'
 import { useFinancialAssetFilters } from '../features/useFinancialAssetFilters'
 import { formatFinancialNumber } from '../utils/formatFinancialNumber'
@@ -43,6 +47,31 @@ const LoansView = () => {
   } = useFinancialAssetFilters<LoansAssetFilters>()
   const { data, isLoading, isFetching } = useGetLoansAssets({...appliedFilters, page})
 
+  const exportOptions: DownloadPaginatedExcelOptions<LoansSearchResponse> = {
+    title: 'Loan Records',
+    sheetName: 'Loans',
+    fileName: 'loan-records.xlsx',
+    pageSize: data?.size ?? 10,
+    columns: [
+      { header: 'ID', width: 38, getValue: (asset) => asset.id },
+      { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
+      { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
+      { header: 'Lender', width: 24, getValue: (asset) => asset.lender },
+      { header: 'Original Amount', width: 20, getValue: (asset) => asset.originalAmount },
+      { header: 'Interest Rate (%)', width: 16, getValue: (asset) => asset.interestRate },
+      { header: 'Maturity Date', width: 16, getValue: (asset) => asset.maturityDate },
+      { header: 'Currency', width: 12, getValue: (asset) => asset.currency },
+      { header: 'Current Value', width: 20, getValue: (asset) => asset.currentValue },
+    ],
+    fetchPage: async (requestedPage, size) => {
+      const response = await api.get<PaginatedResponse<LoansSearchResponse>>(
+        API_ENDPOINTS.ASSETS.PROPERTIES.FINANCIAL.LOANS,
+        { params: { ...appliedFilters, page: requestedPage, size } }
+      )
+      return response.data
+    },
+  }
+
   const fields: FinancialAssetSearchField[] = [
     {kind: 'text', name: 'assetName', label: 'Asset Name', placeholder: 'Enter asset name', value: searchFilters.assetName ?? '', onChange: (value) => handleFilterChange('assetName', value)},
     {kind: 'text', name: 'lender', label: 'Lender', placeholder: 'Enter lender', value: searchFilters.lender ?? '', onChange: (value) => handleFilterChange('lender', value)},
@@ -72,6 +101,7 @@ const LoansView = () => {
       onPageChange={setPage}
       onSearch={searchRecords}
       onClear={clearFilters}
+      exportOptions={exportOptions}
     />
   )
 }

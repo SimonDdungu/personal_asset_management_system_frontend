@@ -1,11 +1,16 @@
 "use client"
-import { BlueButton, TextSearchInput, WhiteButton } from '@/src/components/ui';
+import { BlueButton, GreenButton, TextSearchInput, WhiteButton } from '@/src/components/ui';
 import NumberSearchInput from '@/src/components/ui/input/NumberSearchInput';
 import AssetResultsLoadingSpinner from '@/src/components/ui/loading_state/AssetResultsLoadingSpinner';
 import Pagination from '@/src/components/ui/pagination/Pagination';
+import { API_ENDPOINTS } from '@/src/constants/endpoints/apiEndpoints';
 import { useGetElectronicAssets } from '@/src/hooks/asset-properties/physical-assets/electronics/useElectronics';
+import { ElectronicSearchResponse } from '@/src/interfaces/asset_properties/physical/electronicsTypes';
+import { PaginatedResponse } from '@/src/interfaces/pagination/pagination-response';
 import { ElectronicsAssetFilters } from '@/src/interfaces/search_filters/physical/electronics_SearchFilters';
-import { CircleX, Search } from 'lucide-react';
+import api from '@/src/lib/api';
+import { CircleX, Download, Search } from 'lucide-react';
+import { downloadPaginatedExcel } from '@/src/util/excel/downloadPaginatedExcel';
 import { useState } from 'react';
 import ElectronicsCard from './components/ElectronicsCard';
 
@@ -14,6 +19,7 @@ const ElectronicsView = () => {
     const [appliedFilters, setAppliedFilters] = useState<ElectronicsAssetFilters>({});
     const [page, setPage] = useState(0);
     const { data, isLoading, isFetching } = useGetElectronicAssets({...appliedFilters, page});
+    const [isExporting, setIsExporting] = useState(false);
 
     const handleFilterChange = (key: keyof ElectronicsAssetFilters, value: string | number | undefined) => {
       setSearchFilters((prev) => ({ ...prev, [key]: value }));
@@ -37,6 +43,42 @@ const ElectronicsView = () => {
       if (Object.keys(appliedFilters).length > 0) setAppliedFilters({});
     };
 
+    const downloadExcel = async () => {
+      if (!data?.totalElements) return;
+
+      setIsExporting(true);
+      try {
+        await downloadPaginatedExcel<ElectronicSearchResponse>({
+          title: 'Electronics Records',
+          sheetName: 'Electronics Records',
+          fileName: 'electronics-records.xlsx',
+          pageSize: data.size,
+          columns: [
+            { header: 'ID', width: 38, getValue: (asset) => asset.id },
+            { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
+            { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
+            { header: 'Asset Type', width: 20, getValue: (asset) => asset.assetType },
+            { header: 'Asset Category', width: 20, getValue: (asset) => asset.assetCategory },
+            { header: 'Brand', width: 20, getValue: (asset) => asset.brand },
+            { header: 'Currency', width: 12, getValue: (asset) => asset.currency },
+            { header: 'Current Value', width: 18, getValue: (asset) => asset.currentValue },
+          ],
+          fetchPage: async (requestedPage, size) => {
+            const response = await api.get<PaginatedResponse<ElectronicSearchResponse>>(
+              API_ENDPOINTS.ASSETS.PROPERTIES.PHYSICAL.ELECTRONICS,
+              { params: { ...appliedFilters, page: requestedPage, size } }
+            );
+            return response.data;
+          },
+        });
+      } catch (exportError) {
+        console.error('Failed to download Electronics records as Excel.', exportError);
+        window.alert('Unable to download Electronics records. Please try again.');
+      } finally {
+        setIsExporting(false);
+      }
+    };
+
   return (
     <div className='px-10 py-10'>
         <h1 className='mb-2 pb-2 border-b'>All Electronics</h1>
@@ -58,6 +100,13 @@ const ElectronicsView = () => {
           <div className='flex items-center justify-between gap-x-5'>
             <span>Results: {data?.totalElements ?? "0"}</span>
             <div className='flex items-center gap-x-3'>
+              <GreenButton
+                label={isExporting ? 'Preparing Excel...' : 'Download as Excel'}
+                icon={Download}
+                onClick={downloadExcel}
+                disabled={isLoading || isFetching || isExporting || !data?.totalElements}
+                button
+              />
               <BlueButton label='Search' icon={Search} onClick={searchRecords}/>
               <WhiteButton label='Clear' onClick={clearFilters}/>
             </div>

@@ -1,8 +1,12 @@
 "use client"
 import { LegacyColumnDef } from '@tanstack/react-table/legacy'
+import { API_ENDPOINTS } from '@/src/constants/endpoints/apiEndpoints'
 import { useGetPhysicalCashAssets } from '@/src/hooks/asset-properties/financial-assets/physical_cash/usePhysicalCash'
 import { PhysicalCashSearchResponse } from '@/src/interfaces/asset_properties/financial/physicalCashTypes'
+import { PaginatedResponse } from '@/src/interfaces/pagination/pagination-response'
 import { PhysicalCashAssetFilters } from '@/src/interfaces/search_filters/financial/physicalCash_SearchFilters'
+import api from '@/src/lib/api'
+import { DownloadPaginatedExcelOptions } from '@/src/util/excel/downloadPaginatedExcel'
 import FinancialAssetListView, { FinancialAssetSearchField } from '../components/FinancialAssetListView'
 import { useFinancialAssetFilters } from '../features/useFinancialAssetFilters'
 import { formatFinancialNumber } from '../utils/formatFinancialNumber'
@@ -29,6 +33,27 @@ const CashView = () => {
   } = useFinancialAssetFilters<PhysicalCashAssetFilters>()
   const { data, isLoading, isFetching } = useGetPhysicalCashAssets({...appliedFilters, page})
 
+  const exportOptions: DownloadPaginatedExcelOptions<PhysicalCashSearchResponse> = {
+    title: 'Cash Records',
+    sheetName: 'Cash',
+    fileName: 'cash-records.xlsx',
+    pageSize: data?.size ?? 10,
+    columns: [
+      { header: 'ID', width: 38, getValue: (asset) => asset.id },
+      { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
+      { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
+      { header: 'Currency', width: 12, getValue: (asset) => asset.currency },
+      { header: 'Current Value', width: 20, getValue: (asset) => asset.currentValue },
+    ],
+    fetchPage: async (requestedPage, size) => {
+      const response = await api.get<PaginatedResponse<PhysicalCashSearchResponse>>(
+        API_ENDPOINTS.ASSETS.PROPERTIES.FINANCIAL.CASH,
+        { params: { ...appliedFilters, page: requestedPage, size } }
+      )
+      return response.data
+    },
+  }
+
   const fields: FinancialAssetSearchField[] = [
     {kind: 'text', name: 'assetName', label: 'Asset Name', placeholder: 'Enter asset name', value: searchFilters.assetName ?? '', onChange: (value) => handleFilterChange('assetName', value)},
     {kind: 'text', name: 'currency', label: 'Currency', placeholder: 'e.g. USD', value: searchFilters.currency ?? '', onChange: (value) => handleFilterChange('currency', value)},
@@ -49,6 +74,7 @@ const CashView = () => {
       onPageChange={setPage}
       onSearch={searchRecords}
       onClear={clearFilters}
+      exportOptions={exportOptions}
     />
   )
 }

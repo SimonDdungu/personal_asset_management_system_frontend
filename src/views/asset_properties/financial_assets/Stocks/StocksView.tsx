@@ -1,8 +1,12 @@
 "use client"
 import { LegacyColumnDef } from '@tanstack/react-table/legacy'
+import { API_ENDPOINTS } from '@/src/constants/endpoints/apiEndpoints'
 import { useGetStocksAssets } from '@/src/hooks/asset-properties/financial-assets/stocks/useStocks'
 import { StocksSearchResponse } from '@/src/interfaces/asset_properties/financial/stocksTypes'
+import { PaginatedResponse } from '@/src/interfaces/pagination/pagination-response'
 import { StocksAssetFilters } from '@/src/interfaces/search_filters/financial/stocks_SearchFilters'
+import api from '@/src/lib/api'
+import { DownloadPaginatedExcelOptions } from '@/src/util/excel/downloadPaginatedExcel'
 import FinancialAssetListView, { FinancialAssetSearchField } from '../components/FinancialAssetListView'
 import { useFinancialAssetFilters } from '../features/useFinancialAssetFilters'
 import { formatFinancialNumber } from '../utils/formatFinancialNumber'
@@ -37,6 +41,31 @@ const StocksView = () => {
   } = useFinancialAssetFilters<StocksAssetFilters>()
   const { data, isLoading, isFetching } = useGetStocksAssets({...appliedFilters, page})
 
+  const exportOptions: DownloadPaginatedExcelOptions<StocksSearchResponse> = {
+    title: 'Stock Records',
+    sheetName: 'Stocks',
+    fileName: 'stock-records.xlsx',
+    pageSize: data?.size ?? 10,
+    columns: [
+      { header: 'ID', width: 38, getValue: (asset) => asset.id },
+      { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
+      { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
+      { header: 'Description', width: 40, getValue: (asset) => asset.description },
+      { header: 'Ticker Symbol', width: 16, getValue: (asset) => asset.tickerSymbol },
+      { header: 'Number of Shares', width: 18, getValue: (asset) => asset.numberShares },
+      { header: 'Brokerage', width: 24, getValue: (asset) => asset.brokerage },
+      { header: 'Currency', width: 12, getValue: (asset) => asset.currency },
+      { header: 'Current Value', width: 20, getValue: (asset) => asset.currentValue },
+    ],
+    fetchPage: async (requestedPage, size) => {
+      const response = await api.get<PaginatedResponse<StocksSearchResponse>>(
+        API_ENDPOINTS.ASSETS.PROPERTIES.FINANCIAL.STOCKS,
+        { params: { ...appliedFilters, page: requestedPage, size } }
+      )
+      return response.data
+    },
+  }
+
   const fields: FinancialAssetSearchField[] = [
     {kind: 'text', name: 'assetName', label: 'Asset Name', placeholder: 'Enter asset name', value: searchFilters.assetName ?? '', onChange: (value) => handleFilterChange('assetName', value)},
     {kind: 'text', name: 'tickerSymbol', label: 'Ticker Symbol', placeholder: 'Enter ticker symbol', value: searchFilters.tickerSymbol ?? '', onChange: (value) => handleFilterChange('tickerSymbol', value)},
@@ -61,6 +90,7 @@ const StocksView = () => {
       onPageChange={setPage}
       onSearch={searchRecords}
       onClear={clearFilters}
+      exportOptions={exportOptions}
     />
   )
 }

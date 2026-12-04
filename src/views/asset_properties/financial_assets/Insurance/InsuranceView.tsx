@@ -1,8 +1,13 @@
 "use client"
 import { LegacyColumnDef } from '@tanstack/react-table/legacy'
+import { API_ENDPOINTS } from '@/src/constants/endpoints/apiEndpoints'
+import { scheduleFrequencyOptions } from '@/src/constants/liability_options/scehducle-frequency'
 import { useGetInsuranceAssets } from '@/src/hooks/asset-properties/financial-assets/insurance/useInsurance'
 import { InsuranceSearchResponse } from '@/src/interfaces/asset_properties/financial/insuranceTypes'
+import { PaginatedResponse } from '@/src/interfaces/pagination/pagination-response'
 import { InsuranceAssetFilters } from '@/src/interfaces/search_filters/financial/insurance_SearchFilters'
+import api from '@/src/lib/api'
+import { DownloadPaginatedExcelOptions } from '@/src/util/excel/downloadPaginatedExcel'
 import FinancialAssetListView, { FinancialAssetSearchField } from '../components/FinancialAssetListView'
 import { useFinancialAssetFilters } from '../features/useFinancialAssetFilters'
 import { formatFinancialNumber } from '../utils/formatFinancialNumber'
@@ -37,6 +42,35 @@ const InsuranceView = () => {
   } = useFinancialAssetFilters<InsuranceAssetFilters>()
   const { data, isLoading, isFetching } = useGetInsuranceAssets({...appliedFilters, page})
 
+  const exportOptions: DownloadPaginatedExcelOptions<InsuranceSearchResponse> = {
+    title: 'Insurance Policy Records',
+    sheetName: 'Insurance Policies',
+    fileName: 'insurance-policy-records.xlsx',
+    pageSize: data?.size ?? 10,
+    columns: [
+      { header: 'ID', width: 38, getValue: (asset) => asset.id },
+      { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
+      { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
+      { header: 'Provider', width: 24, getValue: (asset) => asset.provider },
+      { header: 'Premium Amount', width: 20, getValue: (asset) => asset.premiumAmount },
+      {
+        header: 'Frequency',
+        width: 20,
+        getValue: (asset) => scheduleFrequencyOptions.find((option) => option.value === asset.premiumFrequency)?.label ?? asset.premiumFrequency,
+      },
+      { header: 'End Date', width: 16, getValue: (asset) => asset.endDate },
+      { header: 'Currency', width: 12, getValue: (asset) => asset.currency },
+      { header: 'Current Value', width: 20, getValue: (asset) => asset.currentValue },
+    ],
+    fetchPage: async (requestedPage, size) => {
+      const response = await api.get<PaginatedResponse<InsuranceSearchResponse>>(
+        API_ENDPOINTS.ASSETS.PROPERTIES.FINANCIAL.INSURANCE,
+        { params: { ...appliedFilters, page: requestedPage, size } }
+      )
+      return response.data
+    },
+  }
+
   const fields: FinancialAssetSearchField[] = [
     {kind: 'text', name: 'assetName', label: 'Asset Name', placeholder: 'Enter asset name', value: searchFilters.assetName ?? '', onChange: (value) => handleFilterChange('assetName', value)},
     {kind: 'text', name: 'provider', label: 'Provider', placeholder: 'Enter provider', value: searchFilters.provider ?? '', onChange: (value) => handleFilterChange('provider', value)},
@@ -65,6 +99,7 @@ const InsuranceView = () => {
       onPageChange={setPage}
       onSearch={searchRecords}
       onClear={clearFilters}
+      exportOptions={exportOptions}
     />
   )
 }
