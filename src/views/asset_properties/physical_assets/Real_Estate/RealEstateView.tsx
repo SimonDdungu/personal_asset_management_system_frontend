@@ -3,17 +3,25 @@ import { BlueButton, TextSearchInput, WhiteButton } from '@/src/components/ui';
 import NumberSearchInput from '@/src/components/ui/input/NumberSearchInput';
 import AssetResultsLoadingSpinner from '@/src/components/ui/loading_state/AssetResultsLoadingSpinner';
 import Pagination from '@/src/components/ui/pagination/Pagination';
+import { API_ENDPOINTS } from '@/src/constants/endpoints/apiEndpoints';
+import { propertySizeUnitLabels } from '@/src/constants/symbols/propertySizeUnitLabels';
 import { useGetRealEstateAssets } from '@/src/hooks/asset-properties/physical-assets/real_estate/useRealEstate';
+import { RealEstateSearchResponse } from '@/src/interfaces/asset_properties/physical/realEstateTypes';
+import { PaginatedResponse } from '@/src/interfaces/pagination/pagination-response';
 import { RealEstateAssetFilters } from '@/src/interfaces/search_filters/physical/realEstate_SearchFilters';
-import { CircleX, Search } from 'lucide-react';
+import api from '@/src/lib/api';
+import { CircleX, Download, Search } from 'lucide-react';
+import ExcelJS from 'exceljs';
 import { useState } from 'react';
 import RealEstateCard from './components/RealEstateCard';
+
 
 const RealEstateView = () => {
   const [searchFilters, setSearchFilters] = useState<RealEstateAssetFilters>({});
   const [appliedFilters, setAppliedFilters] = useState<RealEstateAssetFilters>({});
   const [page, setPage] = useState(0);
   const { data, isLoading, isError, error, refetch } = useGetRealEstateAssets({...appliedFilters, page});
+  const [isExporting, setIsExporting] = useState(false);
 
     const handleFilterChange = (key: keyof RealEstateAssetFilters, value: any) => {
       setSearchFilters((prev) => ({ ...prev, [key]: value }));
@@ -36,6 +44,83 @@ const RealEstateView = () => {
     const clearFilters = () => {
       if (Object.keys(searchFilters).length > 0) setSearchFilters({});
       if (Object.keys(appliedFilters).length > 0) setAppliedFilters({});
+    };
+
+    const downloadExcel = async () => {
+      if (!data?.totalElements) return;
+
+      setIsExporting(true);
+      try {
+        const firstPage = await api.get<PaginatedResponse<RealEstateSearchResponse>>(
+          API_ENDPOINTS.ASSETS.PROPERTIES.PHYSICAL.REAL_ESTATE,
+          { params: { ...appliedFilters, page: 0, size: data.size } }
+        );
+        const assets = [...firstPage.data.content];
+
+        for (let currentPage = 1; currentPage < firstPage.data.totalPages; currentPage += 1) {
+          const response = await api.get<PaginatedResponse<RealEstateSearchResponse>>(
+            API_ENDPOINTS.ASSETS.PROPERTIES.PHYSICAL.REAL_ESTATE,
+            { params: { ...appliedFilters, page: currentPage, size: firstPage.data.size } }
+          );
+          assets.push(...response.data.content);
+        }
+
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet('Real Estate Records');
+        type ExportColumnKey = Exclude<keyof RealEstateSearchResponse, 'image'>;
+        const columns: { header: string; key: ExportColumnKey; width: number }[] = [
+          { header: 'ID', key: 'id', width: 38 },
+          { header: 'Asset ID', key: 'assetId', width: 38 },
+          { header: 'Asset Name', key: 'assetName', width: 28 },
+          { header: 'Address', key: 'address', width: 36 },
+          { header: 'Bedrooms', key: 'numberBedrooms', width: 12 },
+          { header: 'Bathrooms', key: 'numberBathrooms', width: 12 },
+          { header: 'Units', key: 'numberUnits', width: 12 },
+          { header: 'Property Size', key: 'propertySize', width: 16 },
+          { header: 'Property Size Unit', key: 'propertySizeUnit', width: 20 },
+          { header: 'Currency', key: 'currency', width: 12 },
+          { header: 'Current Value', key: 'currentValue', width: 18 },
+        ];
+
+        worksheet.addRow(['Real Estate Records']);
+        worksheet.mergeCells(1, 1, 1, columns.length);
+        worksheet.getCell(1, 1).font = { bold: true, size: 16 };
+        worksheet.getCell(1, 1).alignment = { horizontal: 'center' };
+        worksheet.addRow(columns.map(({ header }) => header));
+
+        const headerRow = worksheet.getRow(2);
+        headerRow.font = { bold: true };
+        headerRow.alignment = { horizontal: 'center' };
+        worksheet.autoFilter = {
+          from: { row: 2, column: 1 },
+          to: { row: 2, column: columns.length },
+        };
+        worksheet.views = [{ state: 'frozen', ySplit: 2 }];
+        worksheet.columns = columns.map(({ key, width }) => ({ key, width }));
+        assets.forEach((asset) => {
+          worksheet.addRow(columns.map(({ key }) => (
+            key === 'propertySizeUnit'
+              ? asset.propertySizeUnit ? propertySizeUnitLabels[asset.propertySizeUnit] ?? asset.propertySizeUnit : ''
+              : asset[key] ?? ''
+          )));
+        });
+
+        const buffer = await workbook.xlsx.writeBuffer();
+        const file = new Blob([buffer], {
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        });
+        const url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'real-estate-records.xlsx';
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 0);
+      } catch (exportError) {
+        console.error('Failed to download Real Estate records as Excel.', exportError);
+        window.alert('Unable to download Real Estate records. Please try again.');
+      } finally {
+        setIsExporting(false);
+      }
     };
 
 
@@ -81,6 +166,13 @@ const RealEstateView = () => {
           <div className='flex items-center justify-between gap-x-5'>
             <span>Results: {data?.totalElements ?? "0"}</span>
             <div className='flex items-center gap-x-3'>
+              <WhiteButton
+                label={isExporting ? 'Preparing Excel...' : 'Download as Excel'}
+                icon={Download}
+                onClick={downloadExcel}
+                disabled={isLoading || isExporting || !data?.totalElements}
+                button
+              />
               <BlueButton label='Search' icon={Search} onClick={searchRecords}/>
               <WhiteButton label='Clear' onClick={clearFilters}/>
             </div>
