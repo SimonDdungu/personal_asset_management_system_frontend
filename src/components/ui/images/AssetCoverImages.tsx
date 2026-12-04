@@ -61,7 +61,7 @@ const AssetCoverImages = ({assetImages = [], assetName, uploadId, isLoading, isR
         });
 
         try {
-            await addAssetImages({ uploadId, images: formData, category_key: asset_category_query_key ?? "", itemId: itemId });
+            await addAssetImages({ assetId, images: formData, category_key: asset_category_query_key ?? "", itemId: itemId });
         } catch (error) {
             console.error("Failed to add images:", error);
         } finally {
@@ -110,7 +110,7 @@ const AssetCoverImages = ({assetImages = [], assetName, uploadId, isLoading, isR
                         ? 
                         <div className='flex gap-x-3 items-center'>
                             <WhiteButton disabled={isLoading || !images.length} label='Select' onClick={() => {if(images.length) {setSelectionMode(true);}}}/>
-                            <BlueButton disabled={isLoading || !images.length} label='Add Images' onClick={() => {if(images.length) {setAddImageDialogOpen(true);}}}/>
+                            <BlueButton disabled={isLoading} label='Add Images' onClick={() => {{setAddImageDialogOpen(true);}}}/>
                         </div>
                         :
                         <div className='flex gap-x-3 items-center'>

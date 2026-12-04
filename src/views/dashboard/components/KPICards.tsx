@@ -2,7 +2,7 @@
 import { useGetTotalAssetCount } from '@/src/hooks/assets/useAssets';
 import { useGetTotalFinancialAssetValue, useGetTotalNetworth, useGetTotalPhysicalAssetValue } from '@/src/hooks/dashboard/useDashboard';
 import { useBaseCurrencyStore } from '@/src/zustand/store/base-currency-store';
-import { Briefcase, BuildingComplex, ChartColumn, LucideIcon, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
+import { Briefcase, BuildingComplex, ChartColumn, CircleDollarSign, HandCoins, LucideIcon, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
 import { Total_Networth_Type } from '../../../shared/types/total-networth-type';
 import { useEffect } from 'react';
 
@@ -22,16 +22,18 @@ interface KPICardsProps {
   physicalValue: number;
   financialValue: number;
   averageValue: number;
+  totalLiabilities: number;
   isNetworthLoading: boolean;
   isPhysicalLoading: boolean;
   isFinancialLoading: boolean;
   isAverageLoading: boolean;
+  isTotalLiabilitiesLoading: boolean;
 }
 
-const KPICards = ({networth, physicalValue, financialValue, averageValue, isAverageLoading, isFinancialLoading, isNetworthLoading, isPhysicalLoading}: KPICardsProps) => {
+const KPICards = ({networth, physicalValue, financialValue, averageValue, isAverageLoading, isFinancialLoading, isNetworthLoading, isPhysicalLoading, totalLiabilities, isTotalLiabilitiesLoading}: KPICardsProps) => {
     const seletedBaseCurrency = useBaseCurrencyStore((state) => state.baseCurrency)
   return (
-    <div className='grid grid-cols-4 gap-x-5'>
+    <div className='grid grid-cols-5 gap-x-5'>
         <KPICard label="Total net worth" icon={Wallet} icon_bgcolor='bg-purple-100' icon_color='text-purple-500' value={{ money: networth, currency: seletedBaseCurrency }} isLoading={isNetworthLoading} />
 
         <KPICard label="Physical assets" icon={BuildingComplex} icon_bgcolor='bg-blue-100' icon_color='text-blue-500' value={{ money: physicalValue, currency: seletedBaseCurrency }}  isLoading={isPhysicalLoading} />
@@ -39,6 +41,8 @@ const KPICards = ({networth, physicalValue, financialValue, averageValue, isAver
         <KPICard label="Financial assets" icon={ChartColumn} icon_bgcolor='bg-green-100' icon_color='text-green-500' value={{money: financialValue, currency: seletedBaseCurrency}}  isLoading={isFinancialLoading} />
 
         <KPICard label="Average asset Value" icon={Briefcase} icon_bgcolor='bg-orange-100' icon_color='text-orange-500' value={{money: averageValue, currency: seletedBaseCurrency}} isLoading={isAverageLoading}/>
+
+        <KPICard label="Total Liabilities" icon={HandCoins} icon_bgcolor='bg-red-100' icon_color='text-red-500' value={{money: totalLiabilities, currency: seletedBaseCurrency}} isLoading={isTotalLiabilitiesLoading}/>
     </div>
   )
 }

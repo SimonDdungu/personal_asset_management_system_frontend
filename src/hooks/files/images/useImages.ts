@@ -7,8 +7,8 @@ import { logApiError } from "@/src/util/logApiError";
 export const useAddAssetImages = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({uploadId, images, category_key, itemId} : {uploadId: string, images: FormData, category_key: string, itemId: string}) => {
-      const response = await api.post(`${API_ENDPOINTS.ASSETS.IMAGES}/${uploadId}`, images);
+    mutationFn: async ({assetId, images, category_key, itemId} : {assetId: string, images: FormData, category_key: string, itemId: string}) => {
+      const response = await api.post(`${API_ENDPOINTS.ASSETS.IMAGES}/asset/${assetId}`, images);
       return response.data;
     },
 

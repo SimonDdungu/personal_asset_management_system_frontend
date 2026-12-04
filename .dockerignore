@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.env*
+package-lock.json
+npm-shrinkwrap.json
+coverage
+.vercel
+*.tsbuildinfo
+pnpm-debug.log*
+npm-debug.log*

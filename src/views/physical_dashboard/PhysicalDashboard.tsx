@@ -1,5 +1,5 @@
 "use client"
-import { useGetTotalNetworth, useGetTotalPhysicalAssetValue } from '@/src/hooks/dashboard/useDashboard'
+import { useGetTotalAssetWorth, useGetTotalPhysicalAssetValue } from '@/src/hooks/dashboard/useDashboard'
 import { useGetPhysicalAssetsAverage, useGetTotalPhysicalAssetCount } from '@/src/hooks/assets/useAssets'
 import { Total_Average_Type } from '@/src/shared/types/total-average-type'
 import { Total_Networth_Type } from '@/src/shared/types/total-networth-type'
@@ -12,7 +12,7 @@ import PhysicalCategoriesCount from './components/PhysicalCategoriesCount'
 
 const PhysicalDashboard = () => {
   const selectedBaseCurrency = useBaseCurrencyStore((state) => state.baseCurrency)
-  const { data: totalNetworthData, isLoading: isTotalNetworthLoading } = useGetTotalNetworth()
+  const { data: totalNetworthData, isLoading: isTotalNetworthLoading } = useGetTotalAssetWorth()
   const { data: totalPhysicalValue, isLoading: isPhysicalValueLoading } = useGetTotalPhysicalAssetValue()
   const { data: totalPhysicalAssetCount, isLoading: isPhysicalAssetCountLoading } = useGetTotalPhysicalAssetCount()
   const { data: physicalAssetsAverage, isLoading: isPhysicalAverageLoading } = useGetPhysicalAssetsAverage()

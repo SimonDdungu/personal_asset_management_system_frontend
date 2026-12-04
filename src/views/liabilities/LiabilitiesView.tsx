@@ -119,8 +119,8 @@ const LiabilitiesView = () => {
               register={currencyFilter.register}
               onChange={(value) => setTextFilter("currency", value)}
             />
-            <NumberSearchInput name="minOutstandingAmount" label="Minimum outstanding" placeholder="Any amount" value={draft.minOutstandingAmount ?? ""} onChange={(value) => setTextFilter("minOutstandingAmount", value)} />
-            <NumberSearchInput name="maxOutstandingAmount" label="Maximum outstanding" placeholder="Any amount" value={draft.maxOutstandingAmount ?? ""} onChange={(value) => setTextFilter("maxOutstandingAmount", value)} />
+            <NumberSearchInput name="minOutstandingAmount" label="Minimum outstanding" placeholder="Enter minimum outstanding amount" value={draft.minOutstandingAmount ?? ""} onChange={(value) => setTextFilter("minOutstandingAmount", value)} />
+            <NumberSearchInput name="maxOutstandingAmount" label="Maximum outstanding" placeholder="Enter maximum outstanding amount" value={draft.maxOutstandingAmount ?? ""} onChange={(value) => setTextFilter("maxOutstandingAmount", value)} />
           </div>
           <div className="flex items-center justify-between">
             <span className="text-sm">Results: {data?.totalElements ?? 0}</span>

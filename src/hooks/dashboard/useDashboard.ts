@@ -3,15 +3,15 @@ import api from "@/src/lib/api";
 import { logApiError } from "@/src/util/logApiError";
 import { useQuery } from "@tanstack/react-query";
 
-export const useGetTotalNetworth = () => {
+export const useGetTotalAssetWorth = () => {
   return useQuery({
-    queryKey: ["total_networth"],
+    queryKey: ["total_asset_worth"],
     queryFn: async () => {
       try {
         const response = await api.get(API_ENDPOINTS.METRICS.TOTAL_NETWORTH)
         return response.data;
       } catch (error) {
-        logApiError("Get total networth", error);
+        logApiError("Get total asset worth", error);
         throw error;
       }
     },

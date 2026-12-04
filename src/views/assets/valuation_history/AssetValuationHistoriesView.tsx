@@ -50,8 +50,8 @@ const AssetValuationHistoriesView = () => {
           <div className="mb-3 grid gap-x-5 sm:grid-cols-2 lg:grid-cols-4">
             <TextSearchInput name="assetId" label="Asset ID" placeholder="Enter asset ID" value={draft.assetId ?? ""} onChange={(value) => changeFilter("assetId", value)} />
             <TextSearchInput name="currency" label="Currency" placeholder="e.g. USD" value={draft.currency ?? ""} onChange={(value) => changeFilter("currency", value)} />
-            <NumberSearchInput name="minValue" label="Minimum valuation" placeholder="Any amount" value={draft.minValue ?? ""} onChange={(value) => changeFilter("minValue", value)} />
-            <NumberSearchInput name="maxValue" label="Maximum valuation" placeholder="Any amount" value={draft.maxValue ?? ""} onChange={(value) => changeFilter("maxValue", value)} />
+            <NumberSearchInput name="minValue" label="Minimum valuation" placeholder="Enter minimum valuation" value={draft.minValue ?? ""} onChange={(value) => changeFilter("minValue", value)} />
+            <NumberSearchInput name="maxValue" label="Maximum valuation" placeholder="Enter maximum valuation" value={draft.maxValue ?? ""} onChange={(value) => changeFilter("maxValue", value)} />
           </div>
           <div className="flex items-center justify-between">
             <span className="text-sm">Results: {data?.totalElements ?? 0}</span>

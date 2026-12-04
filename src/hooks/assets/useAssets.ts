@@ -1,4 +1,3 @@
-import { config } from "@/src/config/config";
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
 import { AssetsResponse, UpdateAssetsRequest } from "@/src/interfaces/asset_properties/assetTypes";
 import { AssetFilters } from "@/src/interfaces/search_filters/assets_SearchFilters";

@@ -1,7 +1,6 @@
 import { AssetDocumentUploadResponse } from "../asset_files/assetDocumentTypes";
 
 export interface CreateBankAccountRequest {
-    assetId: string;
     bank: string;
     bankAccountNumber: string;
     interestRate?: number;

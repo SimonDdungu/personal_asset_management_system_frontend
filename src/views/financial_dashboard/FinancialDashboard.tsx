@@ -1,18 +1,18 @@
 "use client"
-import { useGetTotalNetworth, useGetTotalFinancialAssetValue } from '@/src/hooks/dashboard/useDashboard'
 import { useGetFinancialAssetsAverage, useGetTotalFinancialAssetCount } from '@/src/hooks/assets/useAssets'
+import { useGetTotalAssetWorth, useGetTotalFinancialAssetValue } from '@/src/hooks/dashboard/useDashboard'
 import { Total_Average_Type } from '@/src/shared/types/total-average-type'
 import { Total_Networth_Type } from '@/src/shared/types/total-networth-type'
 import { useBaseCurrencyStore } from '@/src/zustand/store/base-currency-store'
+import FinancialCategoriesCount from './components/FinancialCategoriesCount'
 import FinancialDashboardHeading from './components/FinancialDashboardHeading'
 import FinancialKPICards from './components/FinancialKPICards'
-import TopFinancialAssetCategories from './components/TopFinancialAssetCategories'
 import LargestFinancialAssets from './components/LargestFinancialAssets'
-import FinancialCategoriesCount from './components/FinancialCategoriesCount'
+import TopFinancialAssetCategories from './components/TopFinancialAssetCategories'
 
 const FinancialDashboard = () => {
   const selectedBaseCurrency = useBaseCurrencyStore((state) => state.baseCurrency)
-  const { data: totalNetworthData, isLoading: isTotalNetworthLoading } = useGetTotalNetworth()
+  const { data: totalNetworthData, isLoading: isTotalNetworthLoading } = useGetTotalAssetWorth()
   const { data: totalFinancialValue, isLoading: isFinancialValueLoading } = useGetTotalFinancialAssetValue()
   const { data: totalFinancialAssetCount, isLoading: isFinancialAssetCountLoading } = useGetTotalFinancialAssetCount()
   const { data: financialAssetsAverage, isLoading: isFinancialAverageLoading } = useGetFinancialAssetsAverage()
