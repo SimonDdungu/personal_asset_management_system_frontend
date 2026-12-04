@@ -52,8 +52,6 @@ const InvestmentsView = () => {
     fileName: 'investment-records.xlsx',
     pageSize: data?.size ?? 10,
     columns: [
-      { header: 'ID', width: 38, getValue: (asset) => asset.id },
-      { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
       { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
       { header: 'Quantity', width: 16, getValue: (asset) => asset.quantity },
       { header: 'Institution', width: 24, getValue: (asset) => asset.institution },

@@ -55,8 +55,6 @@ const VehiclesView = () => {
               fileName: 'vehicle-records.xlsx',
               pageSize: data.size,
               columns: [
-                { header: 'ID', width: 38, getValue: (asset) => asset.id },
-                { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
                 { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
                 { header: 'Make', width: 20, getValue: (asset) => asset.make },
                 { header: 'Model', width: 20, getValue: (asset) => asset.model },

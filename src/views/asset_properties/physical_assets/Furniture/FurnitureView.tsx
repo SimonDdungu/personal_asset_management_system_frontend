@@ -57,8 +57,6 @@ const handleFilterChange = (key: keyof FurnitureAssetFilters, value: string | nu
               fileName: 'furniture-records.xlsx',
               pageSize: data.size,
               columns: [
-                { header: 'ID', width: 38, getValue: (asset) => asset.id },
-                { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
                 { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
                 { header: 'Brand', width: 20, getValue: (asset) => asset.brand },
                 { header: 'Material', width: 20, getValue: (asset) => asset.material },

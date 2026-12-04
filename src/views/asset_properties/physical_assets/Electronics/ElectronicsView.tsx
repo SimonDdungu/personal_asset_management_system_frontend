@@ -54,8 +54,6 @@ const ElectronicsView = () => {
           fileName: 'electronics-records.xlsx',
           pageSize: data.size,
           columns: [
-            { header: 'ID', width: 38, getValue: (asset) => asset.id },
-            { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
             { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
             { header: 'Asset Type', width: 20, getValue: (asset) => asset.assetType },
             { header: 'Asset Category', width: 20, getValue: (asset) => asset.assetCategory },

@@ -53,7 +53,6 @@ const LiabilityValuationHistoryView = () => {
         { header: "Currency", width: 12, getValue: (history) => history.currency },
         { header: "Outstanding amount", width: 20, getValue: (history) => formatFinancialNumber(history.outstandingAmount) },
         { header: "Recorded", width: 22, getValue: (history) => formatDateTime(history.recordedAt) },
-        { header: "Liability ID", width: 38, getValue: (history) => history.liabilityId },
       ],
       fetchPage: async (page, size) => {
         const response = await api.get<PaginatedResponse<LiabilityValuationHistorySearchResponse>>(

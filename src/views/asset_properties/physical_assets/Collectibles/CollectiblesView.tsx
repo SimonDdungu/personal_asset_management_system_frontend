@@ -54,8 +54,6 @@ const CollectiblesView = () => {
           fileName: 'collectibles-records.xlsx',
           pageSize: data.size,
           columns: [
-            { header: 'ID', width: 38, getValue: (asset) => asset.id },
-            { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
             { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
             { header: 'Creator', width: 24, getValue: (asset) => asset.creator },
             { header: 'Serial Number', width: 24, getValue: (asset) => asset.serialNumber },

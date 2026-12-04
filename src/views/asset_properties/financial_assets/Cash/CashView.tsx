@@ -39,8 +39,6 @@ const CashView = () => {
     fileName: 'cash-records.xlsx',
     pageSize: data?.size ?? 10,
     columns: [
-      { header: 'ID', width: 38, getValue: (asset) => asset.id },
-      { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
       { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
       { header: 'Currency', width: 12, getValue: (asset) => asset.currency },
       { header: 'Current Value', width: 20, getValue: (asset) => asset.currentValue },

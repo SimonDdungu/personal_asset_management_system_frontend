@@ -47,8 +47,6 @@ const StocksView = () => {
     fileName: 'stock-records.xlsx',
     pageSize: data?.size ?? 10,
     columns: [
-      { header: 'ID', width: 38, getValue: (asset) => asset.id },
-      { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
       { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
       { header: 'Description', width: 40, getValue: (asset) => asset.description },
       { header: 'Ticker Symbol', width: 16, getValue: (asset) => asset.tickerSymbol },

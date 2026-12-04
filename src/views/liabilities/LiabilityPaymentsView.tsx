@@ -50,8 +50,6 @@ const LiabilityPaymentsView = () => {
         { header: "Payment date", width: 22, getValue: (payment) => formatDateTime(payment.paymentDate) },
         { header: "Amount paid", width: 18, getValue: (payment) => payment.amountPaid.toLocaleString() },
         { header: "Reference", width: 28, getValue: (payment) => payment.reference ?? "—" },
-        { header: "Liability ID", width: 38, getValue: (payment) => payment.liabilityId },
-        { header: "Payment schedule ID", width: 38, getValue: (payment) => payment.paymentScheduleId ?? "—" },
       ],
       fetchPage: async (page, size) => {
         const response = await api.get<PaginatedResponse<LiabilityPaymentSearchResponse>>(

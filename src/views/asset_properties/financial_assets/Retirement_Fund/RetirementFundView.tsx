@@ -40,8 +40,6 @@ const RetirementFundView = () => {
     fileName: 'retirement-fund-records.xlsx',
     pageSize: data?.size ?? 10,
     columns: [
-      { header: 'ID', width: 38, getValue: (asset) => asset.id },
-      { header: 'Asset ID', width: 38, getValue: (asset) => asset.assetId },
       { header: 'Asset Name', width: 28, getValue: (asset) => asset.assetName },
       { header: 'Provider', width: 24, getValue: (asset) => asset.provider },
       { header: 'Currency', width: 12, getValue: (asset) => asset.currency },
