@@ -11,7 +11,7 @@ const ElectronicsCard = ({id, assetName, image, currency, currentValue, brand, m
     const basePath = "/assets/physical/electronics";
 
   return (
-    <div key={id} className='w-80 relative rounded-lg overflow-hidden border border-gray-300 bg-white hover:shadow transition-shadow duration-150 cursor-pointer'>
+    <div key={id} className='w-full relative rounded-lg overflow-hidden border border-gray-300 bg-white hover:shadow transition-shadow duration-150 cursor-pointer'>
         <AssetPopOver basePath={basePath} id={id} assetName={assetName} />
 
         <div className={`relative w-full h-80 bg-gray-900/50 ${image && !imageLoaded ? "animate-pulse [animation-duration:1s]" : ""}`}>
