@@ -4,7 +4,6 @@ import DonutChart from "@/src/components/ui/charts/DonutChart";
 import FullScreenLoadingSpinner from "@/src/components/ui/loading_state/FullScreenLoadingSpinner";
 import { useGetTotalLiabilities, useGetTopLiabilities } from "@/src/hooks/liabilities/useLiabilities";
 import { useGetNetworth } from "@/src/hooks/networth/useNetworth";
-import { LiabilityLargestResponse } from "@/src/interfaces/liability/liabilityTypes";
 import { formatFinancialNumber } from "@/src/views/asset_properties/financial_assets/utils/formatFinancialNumber";
 import { useBaseCurrencyStore } from "@/src/zustand/store/base-currency-store";
 import { HandCoins, ListChecks, Percent, Wallet, type LucideIcon } from "lucide-react";
@@ -15,8 +14,7 @@ const LiabilitiesAnalyticsView = () => {
   const { data: top, isLoading: topLoading, isError: topError } = useGetTopLiabilities();
   const { data: networthData, isLoading: networthLoading, isError: networthError } = useGetNetworth();
 
-  const topLiabilities = Array.isArray(top) ? top : [];
-  const hasTopError = topError || (!topLoading && top !== undefined && !Array.isArray(top));
+  const topLiabilities = top?.[currency] ?? [];
   const selectedTotals = totals?.find((item) => item.currency === currency);
   const selectedNetworth = networthData?.find((item) => item.currency === currency);
   const totalOutstanding = selectedTotals?.total ?? 0;
@@ -114,7 +112,7 @@ const LiabilitiesAnalyticsView = () => {
               <span className="text-xs text-gray-700">Share of total outstanding balance</span>
             </div>
             <div className="relative flex min-h-69 flex-col gap-y-2 divide-y text-sm">
-              {hasTopError || totalsError ? (
+              {topError || totalsError ? (
                 <p role="alert" className="flex h-full items-center justify-center text-sm text-red-600">
                   Could not load liability composition.
                 </p>
@@ -142,14 +140,14 @@ const LiabilitiesAnalyticsView = () => {
               <span className="text-xs text-gray-700">Liabilities with the highest outstanding balance</span>
             </div>
             <div className="relative flex min-h-69 flex-col gap-y-2 divide-y text-sm">
-              {hasTopError ? (
+              {topError ? (
                 <p role="alert" className="flex h-full items-center justify-center text-sm text-red-600">
                   Could not load top liabilities.
                 </p>
               ) : topLoading ? (
                 <FullScreenLoadingSpinner />
               ) : topLiabilities.length > 0 ? (
-                topLiabilities.map((item: LiabilityLargestResponse, index) => (
+                topLiabilities.map((item, index) => (
                   <div key={`${item.name}-${index}`} className="pb-2">
                     <div className="flex items-center justify-between gap-x-3">
                       <p className="capitalize">{item.name}</p>

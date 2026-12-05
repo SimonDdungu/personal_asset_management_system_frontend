@@ -37,35 +37,6 @@ type LiabilityPaymentFilters = LiabilityPaymentSearchFilter & PaginationFilters;
 type LiabilityPaymentScheduleFilters = LiabilityPaymentScheduleSearchFilter & PaginationFilters;
 type LiabilityCollateralFilters = LiabilityCollateralSearchFilter & PaginationFilters;
 
-const isLiabilityLargestResponse = (value: unknown): value is LiabilityLargestResponse => {
-  if (typeof value !== "object" || value === null) return false;
-  const item = value as Record<string, unknown>;
-  return typeof item.name === "string" && typeof item.total === "number";
-};
-
-const normalizeTopLiabilities = (payload: unknown): LiabilityLargestResponse[] => {
-  const candidates: unknown[] = [payload];
-
-  if (typeof payload === "object" && payload !== null) {
-    const response = payload as Record<string, unknown>;
-    candidates.push(
-      response.data,
-      response.topLiabilities,
-      response.liabilities,
-      response.items,
-      response.results,
-    );
-  }
-
-  for (const candidate of candidates) {
-    if (Array.isArray(candidate) && candidate.every(isLiabilityLargestResponse)) {
-      return candidate.filter(isLiabilityLargestResponse);
-    }
-  }
-
-  throw new TypeError("Unexpected response format from the top liabilities endpoint.");
-};
-
 const invalidateLiabilityQueries = (queryClient: ReturnType<typeof useQueryClient>, id?: string) => {
   const invalidations = [
     queryClient.invalidateQueries({ queryKey: ["liabilities"] }),
@@ -219,8 +190,8 @@ export const useGetTopLiabilities = () => {
     queryKey: ["top-liabilities"],
     queryFn: async () => {
       try {
-        const response = await api.get<unknown>(endpoint.TOP_LIABILITIES);
-        return normalizeTopLiabilities(response.data);
+        const response = await api.get<Record<string, LiabilityLargestResponse[]>>(endpoint.TOP_LIABILITIES);
+        return response.data;
       } catch (error) {
         logApiError("Get top liabilities", error);
         throw error;
