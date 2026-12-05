@@ -29,8 +29,6 @@ const Dashboard = () => {
       const { data: totalAssetAverage, isLoading: totalAssetAverageLoading, isError: isTotalAssetAverageError} = useGetAssetsAverage();
       const { data: totalLiabilities, isLoading: totalLiabilitiesLoading, isError: isTotalLiabilitiesError} = useGetTotalLiabilities();
 
-      console.log("totalNetworthData", totalNetworthData)
-
   
       const selectedNetworth: NetworthResponse | undefined = totalNetworthData?.find((item: NetworthResponse) => item.currency === seletedBaseCurrency)
       const selectedPhysicalValue: Total_Networth_Type = totalPhysicalValue?.find((item: Total_Networth_Type) => item.currency === seletedBaseCurrency)
@@ -45,8 +43,6 @@ const Dashboard = () => {
       const averageValue = selectedAverageValue?.average ?? 0
       const liabilitiesValue = selectedTotalLiabilities?.total ?? 0
       const monthlyTrendData = selectedNetworthTrend?.monthlyValues ?? []
-
-      console.log("monthlyTrendData", totalNetworthTrend)
 
   const networthBreakdownData =[
     {type: "Physical Assets", value: physicalValue},
