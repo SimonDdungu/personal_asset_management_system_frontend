@@ -16,7 +16,9 @@ const BankAccountsDetailView = ({id}: {id: string}) => {
     {label: 'Bank', value: data?.bank ?? 'N/A'},
     {label: 'Account number', value: data?.bankAccountNumber ?? 'N/A'},
     {label: 'Current balance', value: data ? `${data.currency} ${formatFinancialNumber(data.currentBalance)}` : 'N/A'},
-    {label: 'Previous balance', value: data ? `${data.currency} ${formatFinancialNumber(data.previousBalance)}` : 'N/A'},
+    ...(typeof data?.previousBalance === 'number'
+      ? [{label: 'Previous balance', value: `${data.currency} ${formatFinancialNumber(data.previousBalance)}`}]
+      : []),
     ...(typeof data?.interestRate === 'number'
       ? [{label: 'Interest rate', value: `${formatFinancialNumber(data.interestRate)}%`}]
       : []),

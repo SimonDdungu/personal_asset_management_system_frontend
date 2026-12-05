@@ -26,6 +26,7 @@ export interface BankAccountResponse {
     interestRate?: number;
     currency: string;
     currentBalance: number;
+    previousBalance?: number;
     currentBalanceUpdatedAt: string;
     documents?: AssetDocumentUploadResponse[];
     createdAt: string;

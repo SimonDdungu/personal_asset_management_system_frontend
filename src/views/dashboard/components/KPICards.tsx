@@ -1,10 +1,6 @@
 "use client"
-import { useGetTotalAssetCount } from '@/src/hooks/assets/useAssets';
-import { useGetTotalFinancialAssetValue, useGetTotalNetworth, useGetTotalPhysicalAssetValue } from '@/src/hooks/dashboard/useDashboard';
 import { useBaseCurrencyStore } from '@/src/zustand/store/base-currency-store';
 import { Briefcase, BuildingComplex, ChartColumn, CircleDollarSign, HandCoins, LucideIcon, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
-import { Total_Networth_Type } from '../../../shared/types/total-networth-type';
-import { useEffect } from 'react';
 
 interface KPICard_Prop{
     label: string;
