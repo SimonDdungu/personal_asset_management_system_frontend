@@ -13,4 +13,5 @@ export interface ButtonProps {
     textColor?: string;
     justify?: string;
     padding?: string;
+    reverse_icon?: boolean;
 }

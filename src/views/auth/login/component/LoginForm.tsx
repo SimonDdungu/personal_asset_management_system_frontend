@@ -14,7 +14,10 @@ import axios from "axios";
 import { loginFormTypes, loginSchema } from "@/src/validation/auth/login_Validation";
 import FullScreenLoadingSpinner from "@/src/components/ui/loading_state/FullScreenLoadingSpinner";
 import Link from "next/link";
-
+import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import AssetLifestyleImage from "@/src/a_branding/backgrounds/auth-background-1.png";
+import logo from "@/src/a_branding/Logo_transparent.png";
 
 
 export default function LoginForm() {
@@ -59,44 +62,100 @@ export default function LoginForm() {
   const Errormessage = axios.isAxiosError(LoginError) ? LoginError.response?.data?.message : undefined;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-10 relative">
+    <main className="relative grid min-h-screen w-full bg-white lg:grid-cols-2">
       {isPending && <FullScreenLoadingSpinner bg_color="bg-black/50"/>}
-      <div className="w-full max-w-lg rounded-2xl border bg-white p-8 shadow-sm">
-        <div className="pb-6 relative text-center">
-          <h1 className="text-2xl font-bold text-gray-900">
-            Login
-          </h1>
-          <p className="mt-2 text-sm text-gray-500">
-            Keep track of your assets and portfolio
-          </p>
-
-          {Errormessage && <span className="text-xs absolute bottom-1 text-red-600 left-0 right-0">{Errormessage}</span>}
+      <section className="relative hidden min-h-screen overflow-hidden bg-slate-900 text-white lg:flex">
+        <Image
+          className="absolute inset-0 h-full w-full object-cover"
+          src={AssetLifestyleImage}
+          alt=""
+          priority
+        />
+        <div className="absolute inset-0 bg-slate-950/70" />
+        <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-3xl flex-col px-8 py-10 xl:px-16">
+          <div className="flex items-center gap-3 text-xl font-medium tracking-wide">
+            <Image src={logo} className="w-20" alt="Accretion AMS logo" />
+            <span>Accretion AMS</span>
+          </div>
+          <div className="mt-auto pb-8">
+            <span className="mb-4 block text-xs font-bold tracking-widest text-blue-200">
+              YOUR FINANCIAL HOME
+            </span>
+            <h1 className="mb-5 text-4xl font-bold leading-tight xl:text-5xl">
+              Everything you own.
+              <br />
+              One clear picture.
+            </h1>
+            <p className="max-w-lg text-base leading-relaxed text-slate-200">
+              Bring physical and financial assets together, understand their
+              value, and keep important records organized.
+            </p>
+          </div>
         </div>
+      </section>
 
-        <FormProvider {...methods}>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-1 mb-5">
-            <TextInput
-              label="Email address"
-              name="email"
-              placeholder="Enter email address"
-              register={register}
-              error={errors}
-            />
+      <section className="flex min-h-screen items-center justify-center px-6 py-10 sm:px-10 lg:px-12 xl:px-16">
+        <div className="w-full max-w-xl">
+          <div className="mb-10 flex items-center gap-3 text-xl font-bold text-slate-900 lg:hidden">
+            <Image src={logo} className="w-16" alt="Accretion AMS logo" />
+            <span>Accretion AMS</span>
+          </div>
+          <div className="relative mb-6">
+            <span className="text-xs font-bold tracking-widest text-blue-600">
+              WELCOME BACK
+            </span>
+            <h2 className="mb-2 mt-2 text-3xl font-bold text-slate-900">
+              Sign in to Accretion AMS
+            </h2>
+            <p className="text-sm text-slate-500">
+              Access your portfolio and continue where you left off.
+            </p>
+            {Errormessage && (
+              <span className="absolute -bottom-5 left-0 right-0 text-xs text-red-600">
+                {Errormessage}
+              </span>
+            )}
+          </div>
 
-            
-            <PasswordInput
-              name="password"
-              label="Password"
-              placeholder="Enter your password"
-            />
+          <FormProvider {...methods}>
+            <form onSubmit={handleSubmit(onSubmit)} className="grid gap-2">
+              <TextInput
+                label="Email address"
+                name="email"
+                placeholder="Enter email address"
+                register={register}
+                error={errors}
+              />
 
-            <div className="mt-4">
-              <BlueButton label="Login" width="w-full" justify="justify-center" padding="py-2" disabled={isPending}/>
-            </div>
-          </form>
-        </FormProvider>
-          <p className="text-xs">Don't have an account? <Link href={"/signup"} className="text-blue-600 underline">Create an account</Link></p>
-      </div>
-    </div>
+              <PasswordInput
+                name="password"
+                label="Password"
+                placeholder="Enter your password"
+              />
+
+              <div className="mt-2">
+                <BlueButton
+                  label="Log in"
+                  width="w-full"
+                  justify="justify-center"
+                  padding="py-3"
+                  icon={ArrowRight}
+                  disabled={isPending}
+                  reverse_icon={true}
+                  iconSize={18}
+                />
+              </div>
+            </form>
+          </FormProvider>
+
+          <p className="mt-5 text-center text-sm text-slate-500">
+            Don&apos;t have an account?{" "}
+            <Link href="/signup" className="font-semibold text-blue-600 hover:underline">
+              Create an account
+            </Link>
+          </p>
+        </div>
+      </section>
+    </main>
   );
 }
