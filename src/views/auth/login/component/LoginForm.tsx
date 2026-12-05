@@ -81,7 +81,7 @@ export default function LoginForm() {
             <h1 className="mb-5 text-4xl font-bold leading-tight xl:text-5xl">
               Everything you own.
               <br />
-              One clear picture.
+              One place.
             </h1>
             <p className="max-w-lg text-base leading-relaxed text-slate-200">
               Bring physical and financial assets together, understand their
