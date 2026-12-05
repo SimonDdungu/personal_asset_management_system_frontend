@@ -49,7 +49,7 @@ export default function SignUpForm() {
 
         setUser(response.user);
 
-        router.push("/");
+        router.push("/dashboard");
 
     } catch (error) {
       if (axios.isAxiosError(error)) {
