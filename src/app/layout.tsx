@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Accretion AMS",
-  description: "Personal Asset Management System",
+  title: "Accretion AMS | Personal Asset Management System",
+  description: "Accretion AMS is a personal asset management system that helps you record, manage, and track physical and financial assets, monitor liabilities, calculate net worth, and visualize your wealth with insightful financial analytics.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
