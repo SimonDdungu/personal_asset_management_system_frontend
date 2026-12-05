@@ -33,7 +33,7 @@ const Sidebar = () => {
       </Link>
 
 
-     <nav className="space-y-2 mb-5">
+     <nav className="space-y-2 mb-10">
       {sidebarItems.map((item) => {
         const Icon = item.icon;
         const hasChildren = !!item.children;

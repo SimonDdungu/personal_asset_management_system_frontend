@@ -45,5 +45,5 @@ export const sidebarItems = [
   { name: "Asset Valuation History", href: "/assets/valuation-history", icon: FileText },
   { name: "Liabilities", icon: HandCoins, children: liabilityMenu },
   { name: "Notifications", href: "/notifications", icon: BellRing },
-  { name: "Settings", href: "/settings", icon: Settings },
+  // { name: "Settings", href: "/settings", icon: Settings },
 ];
