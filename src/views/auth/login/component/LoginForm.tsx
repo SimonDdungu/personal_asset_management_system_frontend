@@ -27,10 +27,7 @@ export default function LoginForm() {
   const router = useRouter();
 
   const methods = useForm<loginFormTypes>({
-    resolver: zodResolver(loginSchema), defaultValues: {
-      email: "james@gmail.com",
-      password: "Simon#123",
-    }, reValidateMode: "onChange",
+    resolver: zodResolver(loginSchema), reValidateMode: "onChange",
   });
 
   const { register, handleSubmit, control, formState: {errors} } = methods;
