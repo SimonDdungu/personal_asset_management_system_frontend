@@ -62,9 +62,9 @@ function KPICard({label, icon: Icon, icon_bgcolor, icon_color, value, percentage
                 </div>
             </div>
             
-            <div className='my-3 text-xl font-medium'>
+            <div className='my-3 text-base font-medium'>
                 <div>
-                     {isLoading ? <div className='h-7 w-61.5 rounded-lg bg-gray-200 animate-pulse'/> : (typeof value === "number" ? value.toLocaleString() : value ? `${value.currency} ${value.money?.toLocaleString()}` : "--")}
+                     {isLoading ? <div className='h-7 w-45.5 rounded-lg bg-gray-200 animate-pulse'/> : (typeof value === "number" ? value.toLocaleString() : value ? `${value.currency} ${value.money?.toLocaleString()}` : "--")}
                 </div>
             </div>
 

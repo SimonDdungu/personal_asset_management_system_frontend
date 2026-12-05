@@ -84,7 +84,7 @@ const KPICard = ({label, icon: Icon, iconColor, iconBackground, value, isLoading
         <Icon size={15} />
       </div>
     </div>
-    <div className='my-3 text-xl font-medium'>
+    <div className='my-3 text-base font-medium'>
       {isLoading
         ? <div className='h-7 w-61.5 rounded-lg bg-gray-200 animate-pulse'/>
         : value}
