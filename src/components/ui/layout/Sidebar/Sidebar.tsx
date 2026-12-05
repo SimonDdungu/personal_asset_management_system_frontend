@@ -21,7 +21,7 @@ const Sidebar = () => {
   };
 
   return (
-    <aside className="w-55 h-full bg-white border-r border-gray-200 py-5 px-2 flex flex-col overflow-y-auto scrollbar-hide">
+    <aside className="min-w-55 h-full bg-white border-r border-gray-200 py-5 px-2 flex flex-col overflow-y-auto scrollbar-hide">
       {isLoggingOut && <FullScreenLoadingSpinner bg_color='bg-black/50'/>}
       <Link href="/dashboard" className='flex flex-col items-center justify-center mb-5 pb-3 border-b'>
         <div className="w-25 rounded-full overflow-hidden mb-2 relative ">
