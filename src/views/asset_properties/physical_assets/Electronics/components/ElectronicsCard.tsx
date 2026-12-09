@@ -6,13 +6,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 
-const ElectronicsCard = ({id, assetName, image, currency, currentValue, brand, model, serialNumber, color, year}: ElectronicSearchResponse) => {
+const ElectronicsCard = ({id, assetId, assetName, image, currency, currentValue, brand, model, serialNumber, color, year}: ElectronicSearchResponse) => {
     const [imageLoaded, setImageLoaded] = useState<boolean>(false)
     const basePath = "/assets/physical/electronics";
 
   return (
     <div key={id} className='w-full relative rounded-lg overflow-hidden border border-gray-300 bg-white hover:shadow transition-shadow duration-150 cursor-pointer'>
-        <AssetPopOver basePath={basePath} id={id} assetName={assetName} />
+        <AssetPopOver basePath={basePath} id={assetId} assetName={assetName} />
 
         <div className={`relative w-full h-80 bg-gray-900/50 ${image && !imageLoaded ? "animate-pulse [animation-duration:1s]" : ""}`}>
             {image ?

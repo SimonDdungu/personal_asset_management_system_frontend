@@ -153,8 +153,8 @@ const RealEstateView = () => {
               ((data?.content?.length ?? 0) > 0 ?
                 <div>
                   <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-5'>
-                        {data?.content?.map((asset: any) => (
-                          <RealEstateCard key={asset.id} id={asset.id} assetId={asset.id} assetName={asset.assetName} image={asset.image} currency={asset.currency} currentValue={asset.currentValue}
+                        {data?.content?.map((asset) => (
+                          <RealEstateCard key={asset.id} id={asset.id} assetId={asset.assetId} assetName={asset.assetName} image={asset.image} currency={asset.currency} currentValue={asset.currentValue}
                           address={asset.address} numberBedrooms={asset?.numberBedrooms} numberBathrooms={asset?.numberBathrooms} propertySize={asset?.propertySize} propertySizeUnit={asset.propertySizeUnit}
                           />
                       ))}

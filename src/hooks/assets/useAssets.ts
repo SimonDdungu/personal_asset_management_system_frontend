@@ -3,7 +3,70 @@ import { AssetsResponse, UpdateAssetsRequest } from "@/src/interfaces/asset_prop
 import { AssetFilters } from "@/src/interfaces/search_filters/assets_SearchFilters";
 import api from "@/src/lib/api";
 import { logApiError } from "@/src/util/logApiError";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+const ASSET_QUERY_KEYS = [
+  ["all_assets"],
+  ["realestate-assets"],
+  ["realestate-asset"],
+  ["electronic-assets"],
+  ["electronic-asset"],
+  ["vehicle-assets"],
+  ["vehicle-asset"],
+  ["furniture-assets"],
+  ["furniture-asset"],
+  ["machinery-assets"],
+  ["machinery-asset"],
+  ["collectibles-valuables-assets"],
+  ["collectibles-valuables-asset"],
+  ["land-assets"],
+  ["land-asset"],
+  ["stocks-assets"],
+  ["stocks-asset"],
+  ["liability-assets"],
+  ["liability-asset"],
+  ["insurance-assets"],
+  ["insurance-asset"],
+  ["investment-assets"],
+  ["investment-asset"],
+  ["savings-assets"],
+  ["savings-asset"],
+  ["physical-cash-assets"],
+  ["physical-cash-asset"],
+  ["bank-account-assets"],
+  ["bank-account-asset"],
+  ["loans-assets"],
+  ["loans-asset"],
+  ["retirement-fund-assets"],
+  ["retirement-fund-asset"],
+  ["total_asset_count"],
+  ["total_physical_asset_count"],
+  ["total_financial_asset_count"],
+  ["top_asset_categories"],
+  ["top_physical_asset_categories"],
+  ["top_financial_asset_categories"],
+  ["category_count"],
+  ["physical_category_count"],
+  ["financial_category_count"],
+  ["total_largest_assets"],
+  ["total_physical_largest_assets"],
+  ["total_financial_largest_assets"],
+  ["total_average_assets"],
+  ["total_physical_average_assets"],
+  ["total_financial_average_assets"],
+  ["total_asset_worth"],
+  ["total_physical_value"],
+  ["total_financial_value"],
+  ["networth"],
+  ["networth-monthly-trend"],
+] as const;
+
+const invalidateAssetQueries = async (queryClient: QueryClient, assetId: string) => {
+  await Promise.all([
+    queryClient.invalidateQueries({ queryKey: ["asset", assetId] }),
+    ...ASSET_QUERY_KEYS.map((queryKey) => queryClient.invalidateQueries({ queryKey })),
+  ]);
+};
 
 export const useGetAssets = (filters?: AssetFilters) => {
   return useQuery({
@@ -51,16 +114,7 @@ export const useUpdateAsset = () => {
       }
     },
 
-    onSuccess: async (_, variables) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["asset", variables.id] }),
-        queryClient.invalidateQueries({ queryKey: ["all_assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["realestate-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["realestate-asset"] }),
-        queryClient.invalidateQueries({ queryKey: ["electronic-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["electronic-asset"] }),
-      ]);
-    },
+    onSuccess: async (_, variables) => invalidateAssetQueries(queryClient, variables.id),
   });
 };
 
@@ -78,16 +132,7 @@ export const useDeleteAsset = () => {
       }
     },
 
-    onSuccess: async (_, variables) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["asset", variables.id] }),
-        queryClient.invalidateQueries({ queryKey: ["all_assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["realestate-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["realestate-asset"] }),
-        queryClient.invalidateQueries({ queryKey: ["electronic-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["electronic-asset"] }),
-      ]);
-    },
+    onSuccess: async (_, variables) => invalidateAssetQueries(queryClient, variables.id),
   });
 };
 

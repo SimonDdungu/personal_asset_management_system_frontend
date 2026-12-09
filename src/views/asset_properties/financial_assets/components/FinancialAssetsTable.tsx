@@ -5,6 +5,7 @@ import AssetPopOver from '@/src/components/ui/pop_over/AssetPopOver'
 
 export interface FinancialAssetTableRow {
   id: string
+  assetId: string
   assetName: string
 }
 
@@ -24,7 +25,7 @@ const FinancialAssetsTable = <TData extends FinancialAssetTableRow>({
     header: 'Actions',
     cell: ({row}) => (
       <div className='relative mx-auto h-8 w-8'>
-        <AssetPopOver basePath={basePath} id={row.original.id} assetName={row.original.assetName} />
+        <AssetPopOver basePath={basePath} id={row.original.assetId} assetName={row.original.assetName} />
       </div>
     ),
   }

@@ -120,7 +120,7 @@ const handleFilterChange = (key: keyof FurnitureAssetFilters, value: string | nu
                 <div>
                   <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-5'>
                         {data?.content?.map((asset) => (
-                         <FurnitureCard key={asset.id} id={asset.id} assetId={asset.id} assetName={asset.assetName} image={asset.image} 
+                         <FurnitureCard key={asset.id} id={asset.id} assetId={asset.assetId} assetName={asset.assetName} image={asset.image}
                           currency={asset.currency} currentValue={asset.currentValue} brand={asset.brand} material={asset.material} 
                           />
                       ))}
