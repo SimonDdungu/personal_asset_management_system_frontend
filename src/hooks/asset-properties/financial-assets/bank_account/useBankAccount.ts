@@ -69,12 +69,6 @@ export const useUpdateBankAccountAsset = () => {
         throw error;
       }
     },
-    onSuccess: async (_, variables) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["bank-account-asset", variables.id] }),
-        queryClient.invalidateQueries({ queryKey: ["bank-account-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["all_assets"] }),
-      ]);
-    },
+    onSuccess: () => invalidateAssetCreationQueries(queryClient, "bank-account-assets", "bank-account-asset"),
   });
 };

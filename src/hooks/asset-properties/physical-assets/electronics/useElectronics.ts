@@ -70,12 +70,6 @@ export const useUpdateElectronicAsset = () => {
       }
     },
 
-    onSuccess: async (_, variables) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["electronic-asset", variables.id] }),
-        queryClient.invalidateQueries({ queryKey: ["electronic-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["all_assets"] }),
-      ]);
-    },
+    onSuccess: () => invalidateAssetCreationQueries(queryClient, "electronic-assets", "electronic-asset"),
   });
 };

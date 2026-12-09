@@ -72,12 +72,6 @@ export const useUpdateRealEstateAsset = () => {
       }
     },
 
-    onSuccess: async (_, variables) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["realestate-asset", variables.id] }),
-        queryClient.invalidateQueries({ queryKey: ["realestate-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["all_assets"] }),
-      ]);
-    },
+    onSuccess: () => invalidateAssetCreationQueries(queryClient, "realestate-assets", "realestate-asset"),
   });
 };

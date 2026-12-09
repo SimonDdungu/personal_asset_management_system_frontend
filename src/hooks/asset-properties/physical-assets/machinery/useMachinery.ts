@@ -69,12 +69,6 @@ export const useUpdateMachineryAsset = () => {
         throw error;
       }
     },
-    onSuccess: async (_, variables) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["machinery-asset", variables.id] }),
-        queryClient.invalidateQueries({ queryKey: ["machinery-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["all_assets"] }),
-      ]);
-    },
+    onSuccess: () => invalidateAssetCreationQueries(queryClient, "machinery-assets", "machinery-asset"),
   });
 };

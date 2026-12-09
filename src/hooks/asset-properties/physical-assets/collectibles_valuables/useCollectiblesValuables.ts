@@ -69,12 +69,6 @@ export const useUpdateCollectiblesValuablesAsset = () => {
         throw error;
       }
     },
-    onSuccess: async (_, variables) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["collectibles-valuables-asset", variables.id] }),
-        queryClient.invalidateQueries({ queryKey: ["collectibles-valuables-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["all_assets"] }),
-      ]);
-    },
+    onSuccess: () => invalidateAssetCreationQueries(queryClient, "collectibles-valuables-assets", "collectibles-valuables-asset"),
   });
 };

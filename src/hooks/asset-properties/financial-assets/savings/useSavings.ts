@@ -69,12 +69,6 @@ export const useUpdateSavingsAsset = () => {
         throw error;
       }
     },
-    onSuccess: async (_, variables) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["savings-asset", variables.id] }),
-        queryClient.invalidateQueries({ queryKey: ["savings-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["all_assets"] }),
-      ]);
-    },
+    onSuccess: () => invalidateAssetCreationQueries(queryClient, "savings-assets", "savings-asset"),
   });
 };

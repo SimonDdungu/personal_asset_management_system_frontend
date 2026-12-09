@@ -69,12 +69,6 @@ export const useUpdateFurnitureAsset = () => {
         throw error;
       }
     },
-    onSuccess: async (_, variables) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["furniture-asset", variables.id] }),
-        queryClient.invalidateQueries({ queryKey: ["furniture-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["all_assets"] }),
-      ]);
-    },
+    onSuccess: () => invalidateAssetCreationQueries(queryClient, "furniture-assets", "furniture-asset"),
   });
 };

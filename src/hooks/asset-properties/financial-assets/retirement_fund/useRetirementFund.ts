@@ -69,12 +69,6 @@ export const useUpdateRetirementFundAsset = () => {
         throw error;
       }
     },
-    onSuccess: async (_, variables) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["retirement-fund-asset", variables.id] }),
-        queryClient.invalidateQueries({ queryKey: ["retirement-fund-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["all_assets"] }),
-      ]);
-    },
+    onSuccess: () => invalidateAssetCreationQueries(queryClient, "retirement-fund-assets", "retirement-fund-asset"),
   });
 };

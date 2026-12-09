@@ -69,12 +69,6 @@ export const useUpdatePhysicalCashAsset = () => {
         throw error;
       }
     },
-    onSuccess: async (_, variables) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["physical-cash-asset", variables.id] }),
-        queryClient.invalidateQueries({ queryKey: ["physical-cash-assets"] }),
-        queryClient.invalidateQueries({ queryKey: ["all_assets"] }),
-      ]);
-    },
+    onSuccess: () => invalidateAssetCreationQueries(queryClient, "physical-cash-assets", "physical-cash-asset"),
   });
 };
