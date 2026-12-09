@@ -1,6 +1,7 @@
 "use client"
 import { TextInput } from '@/src/components/ui'
 import BlueButton from '@/src/components/ui/buttons/BlueButton'
+import DateInput from '@/src/components/ui/input/DateInput'
 import { GotoNextStepper } from '@/src/interfaces/stepper/stepper_interfaces'
 import { CreateLiabilityFormData, createLiabilitySchema } from '@/src/validation/asset_properties/financial/liability_Validation'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -22,7 +23,7 @@ const LiabilityForm = ({onNext, onBack, setData}: GotoNextStepper) => {
       <form onSubmit={handleSubmit(NextStep)}>
         <div className='flex items-start gap-x-2'>
           <TextInput required label='Creditor' name='creditor' placeholder='Enter creditor' register={register} error={errors}/>
-          <TextInput required label='Due date' name='dueDate' placeholder='YYYY-MM-DD' register={register} error={errors}/>
+          <DateInput required label='Due date' name='dueDate' placeholder='YYYY-MM-DD' register={register} error={errors}/>
         </div>
 
         <TextInput label='Description (optional)' name='description' placeholder='Describe the liability' register={register} error={errors}/>

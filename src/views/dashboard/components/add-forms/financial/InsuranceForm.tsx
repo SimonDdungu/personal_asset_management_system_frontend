@@ -1,6 +1,7 @@
 "use client"
 import { TextInput } from '@/src/components/ui'
 import BlueButton from '@/src/components/ui/buttons/BlueButton'
+import DateInput from '@/src/components/ui/input/DateInput'
 import NumberInput from '@/src/components/ui/input/NumberInput'
 import { GotoNextStepper } from '@/src/interfaces/stepper/stepper_interfaces'
 import { CreateInsuranceFormData, createInsuranceSchema } from '@/src/validation/asset_properties/financial/insurance_Validation'
@@ -28,10 +29,10 @@ const InsuranceForm = ({onNext, onBack, setData}: GotoNextStepper) => {
 
         <div className='flex items-start gap-x-2'>
           <TextInput required label='Premium frequency' name='premiumFrequency' placeholder='e.g. Monthly' register={register} error={errors}/>
-          <TextInput required label='Start date' name='startDate' placeholder='YYYY-MM-DD' register={register} error={errors}/>
+          <DateInput required label='Start date' name='startDate' placeholder='YYYY-MM-DD' register={register} error={errors}/>
         </div>
 
-        <TextInput required label='End date' name='endDate' placeholder='YYYY-MM-DD' register={register} error={errors}/>
+        <DateInput required label='End date' name='endDate' placeholder='YYYY-MM-DD' register={register} error={errors}/>
 
         <div className='flex items-center justify-between gap-x-3 mt-5'>
           <BlueButton button onClick={onBack} label='Back'/>

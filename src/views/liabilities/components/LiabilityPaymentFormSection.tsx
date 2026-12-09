@@ -8,6 +8,7 @@ import { CreateLiabilityPaymentFormData, createLiabilityPaymentSchema } from "@/
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { UseFormRegister, useForm } from "react-hook-form";
+import DateInput from "@/src/components/ui/input/DateInput";
 
 const LiabilityPaymentFormSection = ({ liabilityId, currency }: { liabilityId: string; currency: string }) => {
   const [formOpen, setFormOpen] = useState(false);
@@ -76,7 +77,7 @@ const LiabilityPaymentFormSection = ({ liabilityId, currency }: { liabilityId: s
               error={methods.formState.errors}
               required
             />
-            <TextInput
+            <DateInput
               label="Payment date"
               name="paymentDate"
               placeholder="YYYY-MM-DD"

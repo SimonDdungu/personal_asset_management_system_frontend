@@ -1,4 +1,5 @@
 import { NumberInput, TextInput } from '@/src/components/ui'
+import DateInput from '@/src/components/ui/input/DateInput'
 import { UpdateLoansFormData } from '@/src/validation/asset_properties/financial/loans_Validation'
 import { useFormContext } from 'react-hook-form'
 
@@ -13,9 +14,9 @@ const LoansEditFields = () => {
       </div>
       <div className='flex gap-x-5 items-center'>
         <NumberInput label='Interest rate (optional)' name='interestRate' placeholder='e.g. 2.5' register={register} error={errors}/>
-        <TextInput label='Start date' name='startDate' placeholder='YYYY-MM-DD' register={register} error={errors}/>
+        <DateInput label='Start date' name='startDate' placeholder='YYYY-MM-DD' register={register} error={errors}/>
       </div>
-      <TextInput label='Maturity date (optional)' name='maturityDate' placeholder='YYYY-MM-DD' register={register} error={errors}/>
+      <DateInput label='Maturity date (optional)' name='maturityDate' placeholder='YYYY-MM-DD' register={register} error={errors}/>
     </div>
   )
 }

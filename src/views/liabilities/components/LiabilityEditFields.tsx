@@ -9,6 +9,7 @@ import { NumberInput, SelectInput, TextInput } from "@/src/components/ui";
 import MultiTextInput from "@/src/components/ui/input/MultiTextInput";
 import { liabilityCategories } from "@/src/constants/liability_options/liability_category";
 import { currencyOptions } from "@/src/constants/currency/currency";
+import DateInput from "@/src/components/ui/input/DateInput";
 
 type LiabilityFormValues = CreateLiabilityFormData | UpdateLiabilityFormData;
 
@@ -81,14 +82,14 @@ const LiabilityEditFields = ({ isCreate = false }: { isCreate?: boolean }) => {
         register={registerNumeric}
         error={errors}
       />
-      <TextInput
+      <DateInput
         label="Start date"
         name="startDate"
         placeholder="YYYY-MM-DD"
         register={register}
         error={errors}
       />
-      <TextInput
+      <DateInput
         label="Maturity date"
         name="maturityDate"
         placeholder="YYYY-MM-DD"

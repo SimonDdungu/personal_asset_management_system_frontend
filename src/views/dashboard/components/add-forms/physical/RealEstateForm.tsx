@@ -1,6 +1,7 @@
 "use client"
 import { SelectInput, TextInput } from '@/src/components/ui';
 import BlueButton from '@/src/components/ui/buttons/BlueButton';
+import DateInput from '@/src/components/ui/input/DateInput';
 import NumberInput from '@/src/components/ui/input/NumberInput';
 import { currencyOptions } from '@/src/constants/currency/currency';
 import { propertySizeUnitOptions } from '@/src/constants/symbols/propertySizeUnitLabels';
@@ -45,7 +46,7 @@ const RealEstateForm = ({onNext, onBack, setData}: GotoNextStepper) => {
             </div>
 
             <div>
-              <TextInput label='Construction completion date (optional)' name='constructionCompletionDate' placeholder='e.g. 2026' register={register} error={errors}/>
+              <DateInput label='Construction completion date (optional)' name='constructionCompletionDate' placeholder='e.g. 2026' register={register} error={errors}/>
             </div>
 
             <div className='flex items-start gap-x-2'>

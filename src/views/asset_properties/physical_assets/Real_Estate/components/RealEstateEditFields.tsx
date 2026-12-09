@@ -1,4 +1,5 @@
 import { NumberInput, SelectInput, TextInput } from '@/src/components/ui'
+import DateInput from '@/src/components/ui/input/DateInput';
 import { currencyOptions } from '@/src/constants/currency/currency';
 import { propertySizeUnitOptions } from '@/src/constants/symbols/propertySizeUnitLabels';
 import { UpdateAssetFormData } from '@/src/validation/asset_properties/asset_Validation';
@@ -32,7 +33,7 @@ const RealEstateEditFields = () => {
                             <NumberInput label='Construction cost' name={"constructionCost"} placeholder='Enter construction cost' register={register} error={errors}/>
                         </div>
 
-                        <TextInput label='Construction completion date' name={"constructionCompletionDate"} placeholder='Enter construction completion date' register={register} error={errors}/>
+                        <DateInput label='Construction completion date' name={"constructionCompletionDate"} placeholder='Enter construction completion date' register={register} error={errors}/>
 
                         <div className='flex flex-row gap-x-5 items-center'>
                             <SelectInput label='Currency' name='rentalIncomeCurrency' placeholder='Select rent currency' options={currencyOptions} control={control} register={register} error={errors}/>

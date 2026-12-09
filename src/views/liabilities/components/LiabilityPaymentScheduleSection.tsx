@@ -12,6 +12,7 @@ import { flexRender } from "@tanstack/react-table";
 import { getCoreRowModel, LegacyColumnDef, useLegacyTable } from "@tanstack/react-table/legacy";
 import { useState } from "react";
 import { UseFormRegister, useForm } from "react-hook-form";
+import DateInput from "@/src/components/ui/input/DateInput";
 
 const formatScheduleFrequency = (frequency: string) =>
   scheduleFrequencyOptions.find((option) => option.value === frequency)?.label ??
@@ -92,7 +93,7 @@ const LiabilityPaymentScheduleSection = ({ liabilityId, currency }: { liabilityI
               error={methods.formState.errors}
               required
             />
-            <TextInput
+            <DateInput
               label="Due date"
               name="instalmentDueDate"
               placeholder="YYYY-MM-DD"
