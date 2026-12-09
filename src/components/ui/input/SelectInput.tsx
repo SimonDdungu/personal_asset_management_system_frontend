@@ -27,13 +27,14 @@ interface SelectInputProps<T extends FieldValues = FieldValues> {
     control: Control<T>;
     onChange?: (value?: any) => void;
     required?: boolean;
+    padding?: string;
 };
 
-const SelectInput = <T extends FieldValues,>({name, id, label, placeholder, options, register, error, width, height, fontSize, control, onChange, required}: SelectInputProps<T>) => {
+const SelectInput = <T extends FieldValues,>({name, id, label, placeholder, options, padding, register, error, width, height, fontSize, control, onChange, required}: SelectInputProps<T>) => {
   const errorMessage = error?.[name]?.message as string | undefined;
 
   return (
-        <div className='relative pb-4 w-full'>
+        <div className={`relative ${padding || "pb-4"} w-full`}>
             <label htmlFor={name} className={`${errorMessage ? "text-red-600" : "text-black"} text-xs blockmb-1`}>
                 {label}{required && <span className="text-red-600">*</span>}
              </label>

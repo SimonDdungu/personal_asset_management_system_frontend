@@ -1,10 +1,20 @@
 "use client"
 import { useAuth } from '@/src/context/auth/AuthContext';
+import { useBaseCurrencyStore } from '@/src/zustand/store/base-currency-store';
 import React, { useEffect, useState } from 'react'
+import SelectInput from '../input/SelectInput';
+import { currencyOptions } from '@/src/constants/currency/currency';
+import { useForm } from 'react-hook-form';
 
 const Navbar = () => {
     const {user, isLoading} = useAuth();
     const [date, setDate] = useState<Date | null>(null);
+
+    const seletedBaseCurrency = useBaseCurrencyStore((state) => state.baseCurrency)
+    const setBaseCurrency = useBaseCurrencyStore((state) => state.setBaseCurrency)
+    const { register, control, formState: { errors } } = useForm({})
+
+    console.log("selected base currency", seletedBaseCurrency)
 
     useEffect(() => {
     setDate(new Date());
@@ -32,6 +42,10 @@ const Navbar = () => {
                 <span className='font-medium'>{time ?? <div className='h-5 w-14.5 rounded-md bg-gray-200 animate-pulse'></div>}</span>
                 <span className='mx-1'>{" | "}</span>
                 <span>{today ?? <div className='h-5 w-29.5 rounded-md bg-gray-200 animate-pulse'></div>}</span>
+
+                 <div className="ml-5">
+                    <SelectInput padding='p-0' name='currency' placeholder='Select base currency' onChange={setBaseCurrency} options={currencyOptions} control={control} register={register} error={errors}/>
+                </div>
             </div>
 
             <div className='flex gap-x-1 items-center text-xs text-gray-600 rounded-2xl bg-gray-100 pr-3 cursor-pointer'>
