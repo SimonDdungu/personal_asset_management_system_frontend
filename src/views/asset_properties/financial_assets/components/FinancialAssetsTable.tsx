@@ -13,19 +13,21 @@ interface FinancialAssetsTableProps<TData extends FinancialAssetTableRow> {
   columns: LegacyColumnDef<TData>[]
   data: TData[]
   basePath: string
+  assetCategory: string
 }
 
 const FinancialAssetsTable = <TData extends FinancialAssetTableRow>({
   columns,
   data,
   basePath,
+  assetCategory,
 }: FinancialAssetsTableProps<TData>) => {
   const actionsColumn: LegacyColumnDef<TData> = {
     id: 'actions',
     header: 'Actions',
     cell: ({row}) => (
       <div className='relative mx-auto h-8 w-8'>
-        <AssetPopOver basePath={basePath} id={row.original.assetId} assetName={row.original.assetName} />
+        <AssetPopOver basePath={basePath} id={row.original.assetId} assetCategory={assetCategory} assetName={row.original.assetName} />
       </div>
     ),
   }

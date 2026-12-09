@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
-import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
+import { invalidateAssetCategoryQueries } from "@/src/hooks/assets/useAssets";
 import { BankAccountResponse, BankAccountSearchResponse, UpdateBankAccountRequest } from "@/src/interfaces/asset_properties/financial/bankAccountTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { BankAccountAssetFilters } from "@/src/interfaces/search_filters/financial/bankAccount_SearchFilters";
@@ -17,7 +17,7 @@ export const useCreateBankAccountAsset = () => {
       return response.data;
     },
     onSuccess: async (data) => {
-      await invalidateAssetCreationQueries(queryClient, "bank-account-assets", "bank-account-asset");
+      await invalidateAssetCategoryQueries(queryClient, "bank-account-assets", "bank-account-asset");
       queryClient.setQueryData(["bank-account-asset", data.id], data);
     },
     onError: (error) => {
@@ -69,6 +69,6 @@ export const useUpdateBankAccountAsset = () => {
         throw error;
       }
     },
-    onSuccess: () => invalidateAssetCreationQueries(queryClient, "bank-account-assets", "bank-account-asset"),
+    onSuccess: () => invalidateAssetCategoryQueries(queryClient, "bank-account-assets", "bank-account-asset"),
   });
 };

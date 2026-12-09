@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
-import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
+import { invalidateAssetCategoryQueries } from "@/src/hooks/assets/useAssets";
 import { CollectiblesValuablesResponse, CollectiblesValuablesSearchResponse, UpdateCollectiblesValuablesRequest } from "@/src/interfaces/asset_properties/physical/collectiblesValuablesTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { CollectiblesValuablesAssetFilters } from "@/src/interfaces/search_filters/physical/collectiblesValuables_SearchFilters";
@@ -17,7 +17,7 @@ export const useCreateCollectiblesValuablesAsset = () => {
       return response.data;
     },
     onSuccess: async (data) => {
-      await invalidateAssetCreationQueries(queryClient, "collectibles-valuables-assets", "collectibles-valuables-asset");
+      await invalidateAssetCategoryQueries(queryClient, "collectibles-valuables-assets", "collectibles-valuables-asset");
       queryClient.setQueryData(["collectibles-valuables-asset", data.id], data);
     },
     onError: (error) => {
@@ -69,6 +69,6 @@ export const useUpdateCollectiblesValuablesAsset = () => {
         throw error;
       }
     },
-    onSuccess: () => invalidateAssetCreationQueries(queryClient, "collectibles-valuables-assets", "collectibles-valuables-asset"),
+    onSuccess: () => invalidateAssetCategoryQueries(queryClient, "collectibles-valuables-assets", "collectibles-valuables-asset"),
   });
 };

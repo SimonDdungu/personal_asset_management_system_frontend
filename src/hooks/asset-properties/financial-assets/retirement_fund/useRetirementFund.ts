@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
-import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
+import { invalidateAssetCategoryQueries } from "@/src/hooks/assets/useAssets";
 import { RetirementFundResponse, RetirementFundSearchResponse, UpdateRetirementFundRequest } from "@/src/interfaces/asset_properties/financial/retirementFundTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { RetirementFundAssetFilters } from "@/src/interfaces/search_filters/financial/retirementFund_SearchFilters";
@@ -17,7 +17,7 @@ export const useCreateRetirementFundAsset = () => {
       return response.data;
     },
     onSuccess: async (data) => {
-      await invalidateAssetCreationQueries(queryClient, "retirement-fund-assets", "retirement-fund-asset");
+      await invalidateAssetCategoryQueries(queryClient, "retirement-fund-assets", "retirement-fund-asset");
       queryClient.setQueryData(["retirement-fund-asset", data.id], data);
     },
     onError: (error) => {
@@ -69,6 +69,6 @@ export const useUpdateRetirementFundAsset = () => {
         throw error;
       }
     },
-    onSuccess: () => invalidateAssetCreationQueries(queryClient, "retirement-fund-assets", "retirement-fund-asset"),
+    onSuccess: () => invalidateAssetCategoryQueries(queryClient, "retirement-fund-assets", "retirement-fund-asset"),
   });
 };

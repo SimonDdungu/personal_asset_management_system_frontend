@@ -15,3 +15,22 @@ export const ASSET_QUERY_KEYS: Record<string, string> = {
   "Liabilities": "liability-asset",
   "Insurance Policies": "insurance-asset",
 };
+
+export const ASSET_CACHE_QUERY_KEYS: Record<string, { list: string; detail: string }> = {
+  "Electronic": { list: "electronic-assets", detail: "electronic-asset" },
+  "Machinery": { list: "machinery-assets", detail: "machinery-asset" },
+  "Real Estate": { list: "realestate-assets", detail: "realestate-asset" },
+  "Land": { list: "land-assets", detail: "land-asset" },
+  "Vehicles": { list: "vehicle-assets", detail: "vehicle-asset" },
+  "Furniture": { list: "furniture-assets", detail: "furniture-asset" },
+  "Collectibles & Valuables": { list: "collectibles-valuables-assets", detail: "collectibles-valuables-asset" },
+  "Bank Accounts": { list: "bank-account-assets", detail: "bank-account-asset" },
+  "Cash": { list: "physical-cash-assets", detail: "physical-cash-asset" },
+  "Savings": { list: "savings-assets", detail: "savings-asset" },
+  "Investments": { list: "investment-assets", detail: "investment-asset" },
+  "Stocks": { list: "stocks-assets", detail: "stocks-asset" },
+  "Retirement Funds": { list: "retirement-fund-assets", detail: "retirement-fund-asset" },
+  "Loans": { list: "loans-assets", detail: "loans-asset" },
+  "Liabilities": { list: "liability-assets", detail: "liability-asset" },
+  "Insurance Policies": { list: "insurance-assets", detail: "insurance-asset" },
+};

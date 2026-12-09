@@ -37,7 +37,7 @@ const FinancialViewLayout = ({assetCategory, itemId, assetName, assetLabel, chil
         
         const handleDelete = async (id: string) => {
           try {
-            await deleteAsset({ id });
+            await deleteAsset({ id, assetCategory });
           } catch (error) {
             console.error("Failed to delete asset:", error);
           }

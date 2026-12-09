@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
-import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
+import { invalidateAssetCategoryQueries } from "@/src/hooks/assets/useAssets";
 import { UpdateVehicleRequest, VehicleResponse, VehicleSearchResponse } from "@/src/interfaces/asset_properties/physical/vehicleTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { VehicleAssetFilters } from "@/src/interfaces/search_filters/physical/vehicle_SearchFilters";
@@ -17,7 +17,7 @@ export const useCreateVehicleAsset = () => {
       return response.data;
     },
     onSuccess: async (data) => {
-      await invalidateAssetCreationQueries(queryClient, "vehicle-assets", "vehicle-asset");
+      await invalidateAssetCategoryQueries(queryClient, "vehicle-assets", "vehicle-asset");
       queryClient.setQueryData(["vehicle-asset", data.id], data);
     },
     onError: (error) => {
@@ -69,6 +69,6 @@ export const useUpdateVehicleAsset = () => {
         throw error;
       }
     },
-    onSuccess: () => invalidateAssetCreationQueries(queryClient, "vehicle-assets", "vehicle-asset"),
+    onSuccess: () => invalidateAssetCategoryQueries(queryClient, "vehicle-assets", "vehicle-asset"),
   });
 };

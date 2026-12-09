@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { ASSET_CACHE_QUERY_KEYS } from "@/src/constants/react_query/category_keys";
 import { AssetsResponse, UpdateAssetsRequest } from "@/src/interfaces/asset_properties/assetTypes";
 import { AssetFilters } from "@/src/interfaces/search_filters/assets_SearchFilters";
 import api from "@/src/lib/api";
@@ -71,7 +72,7 @@ export const invalidateAssetQueries = async (queryClient: QueryClient, assetId?:
   await Promise.all(invalidations);
 };
 
-export const invalidateAssetCreationQueries = async (
+export const invalidateAssetCategoryQueries = async (
   queryClient: QueryClient,
   listQueryKey: string,
   detailQueryKey: string,
@@ -138,7 +139,7 @@ export const useDeleteAsset = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ id }: { id: string }) => {
+    mutationFn: async ({ id }: { id: string; assetCategory?: string }) => {
       try {
         const response = await api.delete(`${API_ENDPOINTS.ASSETS.BASE}/${id}`);
         return response.data;
@@ -148,7 +149,13 @@ export const useDeleteAsset = () => {
       }
     },
 
-    onSuccess: async (_, variables) => invalidateAssetQueries(queryClient, variables.id),
+    onSuccess: async (_, variables) => {
+      const queryKeys = variables.assetCategory ? ASSET_CACHE_QUERY_KEYS[variables.assetCategory] : undefined;
+      if (queryKeys) {
+        return invalidateAssetCategoryQueries(queryClient, queryKeys.list, queryKeys.detail);
+      }
+      return invalidateAssetQueries(queryClient, variables.id);
+    },
   });
 };
 

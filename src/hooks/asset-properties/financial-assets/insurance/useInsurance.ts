@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
-import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
+import { invalidateAssetCategoryQueries } from "@/src/hooks/assets/useAssets";
 import { InsuranceResponse, InsuranceSearchResponse, UpdateInsuranceRequest } from "@/src/interfaces/asset_properties/financial/insuranceTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { InsuranceAssetFilters } from "@/src/interfaces/search_filters/financial/insurance_SearchFilters";
@@ -17,7 +17,7 @@ export const useCreateInsuranceAsset = () => {
       return response.data;
     },
     onSuccess: async (data) => {
-      await invalidateAssetCreationQueries(queryClient, "insurance-assets", "insurance-asset");
+      await invalidateAssetCategoryQueries(queryClient, "insurance-assets", "insurance-asset");
       queryClient.setQueryData(["insurance-asset", data.id], data);
     },
     onError: (error) => {
@@ -69,6 +69,6 @@ export const useUpdateInsuranceAsset = () => {
         throw error;
       }
     },
-    onSuccess: () => invalidateAssetCreationQueries(queryClient, "insurance-assets", "insurance-asset"),
+    onSuccess: () => invalidateAssetCategoryQueries(queryClient, "insurance-assets", "insurance-asset"),
   });
 };

@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
-import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
+import { invalidateAssetCategoryQueries } from "@/src/hooks/assets/useAssets";
 import { InvestmentResponse, InvestmentSearchResponse, UpdateInvestmentRequest } from "@/src/interfaces/asset_properties/financial/investmentTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { InvestmentAssetFilters } from "@/src/interfaces/search_filters/financial/investment_SearchFilters";
@@ -17,7 +17,7 @@ export const useCreateInvestmentAsset = () => {
       return response.data;
     },
     onSuccess: async (data) => {
-      await invalidateAssetCreationQueries(queryClient, "investment-assets", "investment-asset");
+      await invalidateAssetCategoryQueries(queryClient, "investment-assets", "investment-asset");
       queryClient.setQueryData(["investment-asset", data.id], data);
     },
     onError: (error) => {
@@ -69,6 +69,6 @@ export const useUpdateInvestmentAsset = () => {
         throw error;
       }
     },
-    onSuccess: () => invalidateAssetCreationQueries(queryClient, "investment-assets", "investment-asset"),
+    onSuccess: () => invalidateAssetCategoryQueries(queryClient, "investment-assets", "investment-asset"),
   });
 };

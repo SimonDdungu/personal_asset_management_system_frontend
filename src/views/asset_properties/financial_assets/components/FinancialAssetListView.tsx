@@ -117,6 +117,7 @@ const FinancialAssetListView = <TData extends FinancialAssetTableRow>({
                 columns={columns}
                 data={data?.content ?? []}
                 basePath={basePath}
+                assetCategory={title}
               />
               <div className='mt-20'>
                 <Pagination

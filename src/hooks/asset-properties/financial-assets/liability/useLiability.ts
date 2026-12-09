@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
-import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
+import { invalidateAssetCategoryQueries } from "@/src/hooks/assets/useAssets";
 import { LiabilityResponse, LiabilitySearchResponse, UpdateLiabilityRequest } from "@/src/interfaces/liability/liabilityTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { LiabilityAssetFilters } from "@/src/interfaces/liability/liabilitySearchFilters";
@@ -17,7 +17,7 @@ export const useCreateLiabilityAsset = () => {
       return response.data;
     },
     onSuccess: async (data) => {
-      await invalidateAssetCreationQueries(queryClient, "liability-assets", "liability-asset");
+      await invalidateAssetCategoryQueries(queryClient, "liability-assets", "liability-asset");
       queryClient.setQueryData(["liability-asset", data.id], data);
     },
     onError: (error) => {
@@ -69,6 +69,6 @@ export const useUpdateLiabilityAsset = () => {
         throw error;
       }
     },
-    onSuccess: () => invalidateAssetCreationQueries(queryClient, "liability-assets", "liability-asset"),
+    onSuccess: () => invalidateAssetCategoryQueries(queryClient, "liability-assets", "liability-asset"),
   });
 };

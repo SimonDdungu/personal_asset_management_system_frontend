@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
-import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
+import { invalidateAssetCategoryQueries } from "@/src/hooks/assets/useAssets";
 import { FurnitureResponse, FurnitureSearchResponse, UpdateFurnitureRequest } from "@/src/interfaces/asset_properties/physical/furnitureTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { FurnitureAssetFilters } from "@/src/interfaces/search_filters/physical/furniture_SearchFilters";
@@ -17,7 +17,7 @@ export const useCreateFurnitureAsset = () => {
       return response.data;
     },
     onSuccess: async (data) => {
-      await invalidateAssetCreationQueries(queryClient, "furniture-assets", "furniture-asset");
+      await invalidateAssetCategoryQueries(queryClient, "furniture-assets", "furniture-asset");
       queryClient.setQueryData(["furniture-asset", data.id], data);
     },
     onError: (error) => {
@@ -69,6 +69,6 @@ export const useUpdateFurnitureAsset = () => {
         throw error;
       }
     },
-    onSuccess: () => invalidateAssetCreationQueries(queryClient, "furniture-assets", "furniture-asset"),
+    onSuccess: () => invalidateAssetCategoryQueries(queryClient, "furniture-assets", "furniture-asset"),
   });
 };

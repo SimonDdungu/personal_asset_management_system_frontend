@@ -40,7 +40,7 @@ const DetailViewLayout = ({assetCategory, itemId, assetName, assetUploadImageId,
         
         const handleDelete = async (id: string) => {
           try {
-            await deleteAsset({ id });
+            await deleteAsset({ id, assetCategory });
           } catch (error) {
             console.error("Failed to delete asset:", error);
           }

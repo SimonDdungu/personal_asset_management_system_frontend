@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
-import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
+import { invalidateAssetCategoryQueries } from "@/src/hooks/assets/useAssets";
 import { MachineryResponse, MachinerySearchResponse, UpdateMachineryRequest } from "@/src/interfaces/asset_properties/physical/machineryTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { MachineryAssetFilters } from "@/src/interfaces/search_filters/physical/machinery_SearchFilters";
@@ -17,7 +17,7 @@ export const useCreateMachineryAsset = () => {
       return response.data;
     },
     onSuccess: async (data) => {
-      await invalidateAssetCreationQueries(queryClient, "machinery-assets", "machinery-asset");
+      await invalidateAssetCategoryQueries(queryClient, "machinery-assets", "machinery-asset");
       queryClient.setQueryData(["machinery-asset", data.id], data);
     },
     onError: (error) => {
@@ -69,6 +69,6 @@ export const useUpdateMachineryAsset = () => {
         throw error;
       }
     },
-    onSuccess: () => invalidateAssetCreationQueries(queryClient, "machinery-assets", "machinery-asset"),
+    onSuccess: () => invalidateAssetCategoryQueries(queryClient, "machinery-assets", "machinery-asset"),
   });
 };
