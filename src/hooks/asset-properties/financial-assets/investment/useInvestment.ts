@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { InvestmentResponse, InvestmentSearchResponse, UpdateInvestmentRequest } from "@/src/interfaces/asset_properties/financial/investmentTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { InvestmentAssetFilters } from "@/src/interfaces/search_filters/financial/investment_SearchFilters";
@@ -15,7 +16,8 @@ export const useCreateInvestmentAsset = () => {
       const response = await api.post<InvestmentResponse>(endpoint, data);
       return response.data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "investment-assets", "investment-asset");
       queryClient.setQueryData(["investment-asset", data.id], data);
     },
     onError: (error) => {

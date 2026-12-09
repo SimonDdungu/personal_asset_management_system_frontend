@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { MachineryResponse, MachinerySearchResponse, UpdateMachineryRequest } from "@/src/interfaces/asset_properties/physical/machineryTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { MachineryAssetFilters } from "@/src/interfaces/search_filters/physical/machinery_SearchFilters";
@@ -15,7 +16,8 @@ export const useCreateMachineryAsset = () => {
       const response = await api.post<MachineryResponse>(endpoint, data);
       return response.data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "machinery-assets", "machinery-asset");
       queryClient.setQueryData(["machinery-asset", data.id], data);
     },
     onError: (error) => {

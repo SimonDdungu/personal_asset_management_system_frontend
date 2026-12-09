@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { LoansResponse, LoansSearchResponse, UpdateLoansRequest } from "@/src/interfaces/asset_properties/financial/loansTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { LoansAssetFilters } from "@/src/interfaces/search_filters/financial/loans_SearchFilters";
@@ -15,7 +16,8 @@ export const useCreateLoansAsset = () => {
       const response = await api.post<LoansResponse>(endpoint, data);
       return response.data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "loans-assets", "loans-asset");
       queryClient.setQueryData(["loans-asset", data.id], data);
     },
     onError: (error) => {

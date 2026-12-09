@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { LandResponse, LandSearchResponse, UpdateLandRequest } from "@/src/interfaces/asset_properties/physical/landTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { LandAssetFilters } from "@/src/interfaces/search_filters/physical/land_SearchFilters";
@@ -15,7 +16,8 @@ export const useCreateLandAsset = () => {
       const response = await api.post<LandResponse>(endpoint, data);
       return response.data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "land-assets", "land-asset");
       queryClient.setQueryData(["land-asset", data.id], data);
     },
     onError: (error) => {

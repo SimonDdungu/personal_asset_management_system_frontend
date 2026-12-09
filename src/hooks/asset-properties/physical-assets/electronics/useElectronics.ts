@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { ElectronicSearchResponse, ElectronicsResponse, UpdateElectronicsRequest } from "@/src/interfaces/asset_properties/physical/electronicsTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { ElectronicsAssetFilters } from "@/src/interfaces/search_filters/physical/electronics_SearchFilters";
@@ -14,7 +15,8 @@ export const useCreateElectronicAsset = () => {
       return response.data;
     },
 
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "electronic-assets", "electronic-asset");
       queryClient.setQueryData(["electronic-asset", data.id], data);
     },
 

@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { BankAccountResponse, BankAccountSearchResponse, UpdateBankAccountRequest } from "@/src/interfaces/asset_properties/financial/bankAccountTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { BankAccountAssetFilters } from "@/src/interfaces/search_filters/financial/bankAccount_SearchFilters";
@@ -15,7 +16,8 @@ export const useCreateBankAccountAsset = () => {
       const response = await api.post<BankAccountResponse>(endpoint, data);
       return response.data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "bank-account-assets", "bank-account-asset");
       queryClient.setQueryData(["bank-account-asset", data.id], data);
     },
     onError: (error) => {

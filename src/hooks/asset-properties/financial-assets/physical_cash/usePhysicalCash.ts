@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { PhysicalCashResponse, PhysicalCashSearchResponse } from "@/src/interfaces/asset_properties/financial/physicalCashTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { PhysicalCashAssetFilters } from "@/src/interfaces/search_filters/financial/physicalCash_SearchFilters";
@@ -15,7 +16,8 @@ export const useCreatePhysicalCashAsset = () => {
       const response = await api.post<PhysicalCashResponse>(endpoint, data);
       return response.data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "physical-cash-assets", "physical-cash-asset");
       queryClient.setQueryData(["physical-cash-asset", data.id], data);
     },
     onError: (error) => {

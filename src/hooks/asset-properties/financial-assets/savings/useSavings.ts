@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { SavingsResponse, SavingsSearchResponse, UpdateSavingsRequest } from "@/src/interfaces/asset_properties/financial/savingsTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { SavingsAssetFilters } from "@/src/interfaces/search_filters/financial/savings_SearchFilters";
@@ -15,7 +16,8 @@ export const useCreateSavingsAsset = () => {
       const response = await api.post<SavingsResponse>(endpoint, data);
       return response.data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "savings-assets", "savings-asset");
       queryClient.setQueryData(["savings-asset", data.id], data);
     },
     onError: (error) => {

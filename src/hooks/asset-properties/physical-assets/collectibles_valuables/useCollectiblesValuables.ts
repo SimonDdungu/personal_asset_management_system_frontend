@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { CollectiblesValuablesResponse, CollectiblesValuablesSearchResponse, UpdateCollectiblesValuablesRequest } from "@/src/interfaces/asset_properties/physical/collectiblesValuablesTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { CollectiblesValuablesAssetFilters } from "@/src/interfaces/search_filters/physical/collectiblesValuables_SearchFilters";
@@ -15,7 +16,8 @@ export const useCreateCollectiblesValuablesAsset = () => {
       const response = await api.post<CollectiblesValuablesResponse>(endpoint, data);
       return response.data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "collectibles-valuables-assets", "collectibles-valuables-asset");
       queryClient.setQueryData(["collectibles-valuables-asset", data.id], data);
     },
     onError: (error) => {

@@ -39,6 +39,9 @@ const ASSET_QUERY_KEYS = [
   ["loans-asset"],
   ["retirement-fund-assets"],
   ["retirement-fund-asset"],
+] as const;
+
+const ASSET_DASHBOARD_QUERY_KEYS = [
   ["total_asset_count"],
   ["total_physical_asset_count"],
   ["total_financial_asset_count"],
@@ -61,10 +64,23 @@ const ASSET_QUERY_KEYS = [
   ["networth-monthly-trend"],
 ] as const;
 
-const invalidateAssetQueries = async (queryClient: QueryClient, assetId: string) => {
+export const invalidateAssetQueries = async (queryClient: QueryClient, assetId?: string) => {
+  const invalidations = ASSET_QUERY_KEYS.map((queryKey) => queryClient.invalidateQueries({ queryKey }));
+  invalidations.push(...ASSET_DASHBOARD_QUERY_KEYS.map((queryKey) => queryClient.invalidateQueries({ queryKey })));
+  if (assetId) invalidations.push(queryClient.invalidateQueries({ queryKey: ["asset", assetId] }));
+  await Promise.all(invalidations);
+};
+
+export const invalidateAssetCreationQueries = async (
+  queryClient: QueryClient,
+  listQueryKey: string,
+  detailQueryKey: string,
+) => {
   await Promise.all([
-    queryClient.invalidateQueries({ queryKey: ["asset", assetId] }),
-    ...ASSET_QUERY_KEYS.map((queryKey) => queryClient.invalidateQueries({ queryKey })),
+    queryClient.invalidateQueries({ queryKey: ["all_assets"] }),
+    queryClient.invalidateQueries({ queryKey: [listQueryKey] }),
+    queryClient.invalidateQueries({ queryKey: [detailQueryKey] }),
+    ...ASSET_DASHBOARD_QUERY_KEYS.map((queryKey) => queryClient.invalidateQueries({ queryKey })),
   ]);
 };
 

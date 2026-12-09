@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { RetirementFundResponse, RetirementFundSearchResponse, UpdateRetirementFundRequest } from "@/src/interfaces/asset_properties/financial/retirementFundTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { RetirementFundAssetFilters } from "@/src/interfaces/search_filters/financial/retirementFund_SearchFilters";
@@ -15,7 +16,8 @@ export const useCreateRetirementFundAsset = () => {
       const response = await api.post<RetirementFundResponse>(endpoint, data);
       return response.data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "retirement-fund-assets", "retirement-fund-asset");
       queryClient.setQueryData(["retirement-fund-asset", data.id], data);
     },
     onError: (error) => {

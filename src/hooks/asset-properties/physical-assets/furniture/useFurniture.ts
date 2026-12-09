@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { FurnitureResponse, FurnitureSearchResponse, UpdateFurnitureRequest } from "@/src/interfaces/asset_properties/physical/furnitureTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { FurnitureAssetFilters } from "@/src/interfaces/search_filters/physical/furniture_SearchFilters";
@@ -15,7 +16,8 @@ export const useCreateFurnitureAsset = () => {
       const response = await api.post<FurnitureResponse>(endpoint, data);
       return response.data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "furniture-assets", "furniture-asset");
       queryClient.setQueryData(["furniture-asset", data.id], data);
     },
     onError: (error) => {

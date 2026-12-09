@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { StocksResponse, StocksSearchResponse, UpdateStocksRequest } from "@/src/interfaces/asset_properties/financial/stocksTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { StocksAssetFilters } from "@/src/interfaces/search_filters/financial/stocks_SearchFilters";
@@ -15,7 +16,8 @@ export const useCreateStocksAsset = () => {
       const response = await api.post<StocksResponse>(endpoint, data);
       return response.data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "stocks-assets", "stocks-asset");
       queryClient.setQueryData(["stocks-asset", data.id], data);
     },
     onError: (error) => {

@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "@/src/constants/endpoints/apiEndpoints";
+import { invalidateAssetCreationQueries } from "@/src/hooks/assets/useAssets";
 import { RealEstateResponse, RealEstateSearchResponse, UpdateRealEstateRequest } from "@/src/interfaces/asset_properties/physical/realEstateTypes";
 import { PaginatedResponse } from "@/src/interfaces/pagination/pagination-response";
 import { RealEstateAssetFilters } from "@/src/interfaces/search_filters/physical/realEstate_SearchFilters";
@@ -14,7 +15,8 @@ export const useCreateRealEstateAsset = () => {
       return response.data;
     },
 
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      await invalidateAssetCreationQueries(queryClient, "realestate-assets", "realestate-asset");
       queryClient.setQueryData(["realestate-asset", data.id], data);
     },
 
