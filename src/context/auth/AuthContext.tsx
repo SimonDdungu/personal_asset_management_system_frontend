@@ -10,7 +10,7 @@ import { useCurrentUser, useLogOut } from "@/src/hooks/auth/useUser";
 import { AuthContextType } from "@/src/interfaces/auth/authContextType";
 import { UserType } from "@/src/interfaces/auth/userType";
 import { useQueryClient } from "@tanstack/react-query";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 const AuthContext = createContext<AuthContextType | undefined>(
   undefined
@@ -18,11 +18,8 @@ const AuthContext = createContext<AuthContextType | undefined>(
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const queryClient = useQueryClient();
-  const pathname = usePathname();
   const router = useRouter();
-  
-  const isAuthRoute = ["/login", "/signup"].includes(pathname);
-  const { data: user, isLoading } = useCurrentUser(!isAuthRoute);
+  const { data: user, isLoading } = useCurrentUser();
 
   const setUser = (user: UserType | null) => {
     queryClient.setQueryData(["user"], user);

@@ -1,9 +1,12 @@
 import React from 'react'
 import SignUp from '@/src/views/auth/sign_up/SignUp'
+import AuthGuard from '@/src/context/auth/AuthGuard'
 
 const page = () => {
   return (
-    <SignUp />
+    <AuthGuard guestOnly>
+      <SignUp />
+    </AuthGuard>
   )
 }
 

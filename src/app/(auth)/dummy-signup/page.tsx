@@ -3,9 +3,11 @@ import React from 'react'
 import AssetLifestyleImage from '@/src/a_branding//backgrounds/auth-background-1.png'
 import Image from 'next/image'
 import logo from "@/src/a_branding/Logo_transparent.png"
+import AuthGuard from '@/src/context/auth/AuthGuard'
 
 const page = () => {
   return (
+   <AuthGuard guestOnly>
    <main className="!ml-0 grid min-h-screen !w-full grid-cols-[minmax(420px,.9fr)_minmax(520px,1.1fr)] bg-white max-[920px]:grid-cols-1">
       <section className="relative min-h-screen overflow-hidden bg-[#182443] text-white max-[920px]:hidden">
         <Image className="absolute inset-0 h-full w-full object-cover object-center" src={AssetLifestyleImage} alt="" />
@@ -75,6 +77,7 @@ const page = () => {
         </div>
       </section>
     </main>
+   </AuthGuard>
   )
 }
 
