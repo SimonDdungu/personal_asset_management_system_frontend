@@ -5,6 +5,9 @@ export interface AuthContextType {
   isAuthenticated: boolean;
   setUser: (user: UserType | null) => void;
   isLoading: boolean;
+  isFetchingSession: boolean;
+  sessionError: Error | null;
+  retrySession: () => void;
   isLoggingOut: boolean,
   logout: () => void;
 }

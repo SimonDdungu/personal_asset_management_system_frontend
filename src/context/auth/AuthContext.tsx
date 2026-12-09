@@ -17,13 +17,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const queryClient = useQueryClient();
   const pathname = usePathname();
   const router = useRouter();
-  const { data: user, isLoading } = useCurrentUser();
+  const { data: user, isLoading, isFetching, error: sessionError, refetch } = useCurrentUser();
 
   useEffect(() => {
     return subscribeToSessionExpired(() => {
-      queryClient.clear();
-      queryClient.setQueryData(["user"], null);
-      if (!["/login", "/signup"].includes(pathname)) router.replace("/signup");
+      void queryClient.cancelQueries().then(() => {
+        queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== "user" });
+        queryClient.setQueryData(["user"], null);
+        if (!["/login", "/signup"].includes(pathname)) router.replace("/signup");
+      });
     });
   }, [pathname, queryClient, router]);
 
@@ -48,7 +50,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     logout,
     isLoggingOut: logoutMutation.isPending,
     isAuthenticated: !!user,
-    isLoading
+    isLoading,
+    isFetchingSession: isFetching,
+    sessionError,
+    retrySession: () => { void refetch(); },
   };
 
   return (

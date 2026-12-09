@@ -69,6 +69,7 @@ export const useCurrentUser = (enabled = true) => {
       const response = await api.get(API_ENDPOINTS.USERS.ME);
       return response.data.user ?? response.data;
     },
+    retry: false,
     staleTime: 60 * 60 * 1000,
     gcTime: 60 * 60 * 1000,
     enabled

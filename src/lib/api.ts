@@ -53,6 +53,14 @@ api.interceptors.response.use(response => {
   return response;
 }, async (error: AxiosError) => {
   const request = error.config as RetriableRequestConfig | undefined;
+  if (error.response?.status === 401 && request?._retry && !shouldSkipRefresh(request.url)) {
+    if (refreshFailedGeneration !== tokenGeneration) {
+      refreshFailedGeneration = tokenGeneration;
+      notifySessionExpired();
+    }
+    throw error;
+  }
+
   if (error.response?.status !== 401 || !request || request._retry || shouldSkipRefresh(request.url)) {
     throw error;
   }
