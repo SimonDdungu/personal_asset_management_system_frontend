@@ -8,6 +8,7 @@ import { useDeleteAsset } from '@/src/hooks/assets/useAssets';
 import { DeleteAssetDialog } from '../dialogs/DeleteAssetDialog';
 import { ASSET_QUERY_KEYS } from '@/src/constants/react_query/category_keys';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 interface DetailViewLayoutProps {
     itemId: string
@@ -36,11 +37,13 @@ interface DetailViewLayoutProps {
 const DetailViewLayout = ({assetCategory, itemId, assetName, assetUploadImageId, assetImages, assetLabel, children, currentCurrency, currentValue, updatedAt, createdAt, description, assetDocuments, assetUploadDocId, headerActions,
     currentValueUpdatedAt, assetId, isLoading, isFetching, basePath}: DetailViewLayoutProps) => {
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-    const { mutateAsync: deleteAsset, isPending: isDeleting } = useDeleteAsset();
+    const { mutateAsync: deleteAsset, isPending: isDeleting, error: deleteError } = useDeleteAsset();
+    const router = useRouter();
         
         const handleDelete = async (id: string) => {
           try {
             await deleteAsset({ id, assetCategory });
+            router.replace(basePath ?? "/dashboard");
           } catch (error) {
             console.error("Failed to delete asset:", error);
           }
@@ -68,6 +71,7 @@ const DetailViewLayout = ({assetCategory, itemId, assetName, assetUploadImageId,
                 onOpenChange={setDeleteDialogOpen}
                 onConfirm={() => handleDelete(assetId)}
                 isDeleting={isDeleting}
+                error={deleteError ? "Unable to delete asset. Please try again." : undefined}
                 assetName={assetName}      
             />
 

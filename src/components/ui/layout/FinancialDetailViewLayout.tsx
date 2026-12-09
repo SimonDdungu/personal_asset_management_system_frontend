@@ -5,6 +5,7 @@ import { formatDateTime } from '@/src/util/date_time/formatDateTime';
 import { ChevronLeft, PencilIcon, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { ReactNode, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { AssetDocuments, BlueButton, WhiteButton } from '..';
 import { DeleteAssetDialog } from '../dialogs/DeleteAssetDialog';
 
@@ -33,11 +34,13 @@ interface FinancialViewLayoutProps {
 const FinancialViewLayout = ({assetCategory, itemId, assetName, assetLabel, children, currentCurrency, currentValue, updatedAt, createdAt, description, assetDocuments, assetUploadDocId,
     currentValueUpdatedAt, assetId, isLoading, isFetching, basePath, headerActions}: FinancialViewLayoutProps) => {
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-    const { mutateAsync: deleteAsset, isPending: isDeleting } = useDeleteAsset();
+    const { mutateAsync: deleteAsset, isPending: isDeleting, error: deleteError } = useDeleteAsset();
+    const router = useRouter();
         
         const handleDelete = async (id: string) => {
           try {
             await deleteAsset({ id, assetCategory });
+            router.replace(basePath ?? "/dashboard");
           } catch (error) {
             console.error("Failed to delete asset:", error);
           }
@@ -65,6 +68,7 @@ const FinancialViewLayout = ({assetCategory, itemId, assetName, assetLabel, chil
                 onOpenChange={setDeleteDialogOpen}
                 onConfirm={() => handleDelete(assetId)}
                 isDeleting={isDeleting}
+                error={deleteError ? "Unable to delete asset. Please try again." : undefined}
                 assetName={assetName}      
             />
 

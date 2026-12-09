@@ -14,6 +14,7 @@ interface DeleteAssetDialogProps {
   onOpenChange: (open: boolean) => void;
   onConfirm: () => void;
   isDeleting: boolean;
+  error?: string;
   assetName?: string;
 }
 
@@ -22,6 +23,7 @@ export function DeleteAssetDialog({
   onOpenChange,
   onConfirm,
   isDeleting,
+  error,
   assetName
 }: DeleteAssetDialogProps) {
   return (
@@ -32,6 +34,7 @@ export function DeleteAssetDialog({
           <DialogDescription className="pt-2 pb-3 text-gray-800">
             Are you sure you want to delete {assetName ?? "this asset"}?
           </DialogDescription>
+          {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
         </DialogHeader>
 
         <DialogFooter>

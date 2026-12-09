@@ -152,9 +152,12 @@ export const useDeleteAsset = () => {
     onSuccess: async (_, variables) => {
       const queryKeys = variables.assetCategory ? ASSET_CACHE_QUERY_KEYS[variables.assetCategory] : undefined;
       if (queryKeys) {
-        return invalidateAssetCategoryQueries(queryClient, queryKeys.list, queryKeys.detail);
+        await invalidateAssetCategoryQueries(queryClient, queryKeys.list, queryKeys.detail);
+        queryClient.removeQueries({ queryKey: [queryKeys.detail] });
+      } else {
+        await invalidateAssetQueries(queryClient, variables.id);
       }
-      return invalidateAssetQueries(queryClient, variables.id);
+      queryClient.removeQueries({ queryKey: ["asset", variables.id], exact: true });
     },
   });
 };
