@@ -8,7 +8,7 @@ import { useAuth } from '@/src/context/auth/AuthContext';
 import FullScreenLoadingSpinner from '../../loading_state/FullScreenLoadingSpinner';
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
-import logo from "@/src/a_branding/Logo_transparent.png"
+import logo from "@/assets/Logo_transparent.png"
 
 const Sidebar = () => {
   const { logout, isLoggingOut } = useAuth();

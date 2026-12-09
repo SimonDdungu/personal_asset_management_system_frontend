@@ -16,8 +16,8 @@ import FullScreenLoadingSpinner from "@/src/components/ui/loading_state/FullScre
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import AssetLifestyleImage from "@/src/a_branding/backgrounds/auth-background-1.png";
-import logo from "@/src/a_branding/Logo_transparent.png";
+import AssetLifestyleImage from "@/assets/backgrounds/auth-background-1.png";
+import logo from "@/assets/Logo_transparent.png";
 
 
 export default function LoginForm() {

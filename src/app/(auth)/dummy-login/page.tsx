@@ -1,8 +1,8 @@
 import { ArrowRightIcon, Icon } from 'lucide-react'
 import React from 'react'
-import AssetLifestyleImage from '@/src/a_branding//backgrounds/auth-background-1.png'
+import AssetLifestyleImage from '@/assets/backgrounds/auth-background-1.png'
 import Image from 'next/image'
-import logo from "@/src/a_branding/Logo_transparent.png"
+import logo from "@/assets/Logo_transparent.png"
 import AuthGuard from '@/src/context/auth/AuthGuard'
 
 const page = () => {
