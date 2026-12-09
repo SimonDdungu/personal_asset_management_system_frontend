@@ -1,15 +1,16 @@
 "use client"
-import { TextInput } from '@/src/components/ui'
+import { SelectInput, TextInput } from '@/src/components/ui'
 import BlueButton from '@/src/components/ui/buttons/BlueButton'
 import DateInput from '@/src/components/ui/input/DateInput'
 import NumberInput from '@/src/components/ui/input/NumberInput'
+import { premiumFrequencyOptions } from '@/src/constants/assets_options/premium-frequency-options'
 import { GotoNextStepper } from '@/src/interfaces/stepper/stepper_interfaces'
 import { CreateInsuranceFormData, createInsuranceSchema } from '@/src/validation/asset_properties/financial/insurance_Validation'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 
 const InsuranceForm = ({onNext, onBack, setData}: GotoNextStepper) => {
-  const {register, handleSubmit, formState: {errors}} = useForm<CreateInsuranceFormData>({
+  const {register, control, handleSubmit, formState: {errors}} = useForm<CreateInsuranceFormData>({
     resolver: zodResolver(createInsuranceSchema), mode: "onChange", reValidateMode: "onChange",
   })
 
@@ -28,7 +29,7 @@ const InsuranceForm = ({onNext, onBack, setData}: GotoNextStepper) => {
         </div>
 
         <div className='flex items-start gap-x-2'>
-          <TextInput required label='Premium frequency' name='premiumFrequency' placeholder='e.g. Monthly' register={register} error={errors}/>
+          <SelectInput required label='Premium frequency' name='premiumFrequency' placeholder='Select premium frequency' options={premiumFrequencyOptions} register={register} control={control} error={errors}/>
           <DateInput required label='Start date' name='startDate' placeholder='YYYY-MM-DD' register={register} error={errors}/>
         </div>
 
