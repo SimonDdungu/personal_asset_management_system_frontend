@@ -16,6 +16,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import AssetLifestyleImage from "@/src/a_branding/backgrounds/auth-background-1.png";
 import logo from "@/src/a_branding/Logo_transparent.png";
+import FullScreenLoadingSpinner from "@/src/components/ui/loading_state/FullScreenLoadingSpinner";
 
 export default function SignUpForm() {
   const { mutateAsync: createUser, isPending } = useCreateUser();
@@ -25,13 +26,6 @@ export default function SignUpForm() {
 
   const methods = useForm<signUpFormTypes>({
     resolver: zodResolver(signUpSchema), defaultValues: {
-      // firstName: "simon",
-      // lastName: "james",
-      // email: "james@gmail.com",
-      // phoneNumber: "",
-      // gender: "MALE",
-      // password: "Simon#123",
-      // confirmPassword: "Simon#123",
     }, reValidateMode: "onChange"
   });
 
@@ -64,7 +58,8 @@ export default function SignUpForm() {
   };
 
   return (
-    <main className="grid min-h-screen w-full bg-white lg:grid-cols-2">
+    <main className="relative grid min-h-screen w-full bg-white lg:grid-cols-2">
+      {isPending && <FullScreenLoadingSpinner bg_color="bg-black/50"/>}
       <section className="relative hidden min-h-screen overflow-hidden bg-slate-900 text-white lg:flex">
         <Image
           className="absolute inset-0 h-full w-full object-cover"
