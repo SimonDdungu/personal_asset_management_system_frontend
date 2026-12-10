@@ -107,9 +107,9 @@ export default function LoginForm() {
             <p className="text-sm text-slate-500">
               Access your portfolio and continue where you left off.
             </p>
-            {Errormessage && (
+            {showErrorMessage && (
               <span className="absolute -bottom-5 left-0 right-0 text-xs text-red-600">
-                {Errormessage}
+                {showErrorMessage}
               </span>
             )}
           </div>
