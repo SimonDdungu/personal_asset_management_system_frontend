@@ -8,14 +8,12 @@ import SelectInput from '@/src/components/ui/input/SelectInput'
 import { PHYSICAL_ASSETS } from '@/src/constants/asset-types/physical-assets'
 import { acquisitionTypes } from '@/src/constants/assets_options/acquistion'
 import { assetCategories } from '@/src/constants/assets_options/assetCategories'
-import { assetTypes } from '@/src/constants/assets_options/assetTypes'
 import { currencyOptions } from '@/src/constants/currency/currency'
 import { GotoNextStepper } from '@/src/interfaces/stepper/stepper_interfaces'
 import { CreateAssetFormData, createAssetSchema } from '@/src/validation/asset_properties/asset_Validation'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { MOCK_ASSETS } from '../data/mock-assets'
 
 const Add_AssetForm = ({onNext, onBack, setData, toStep}: GotoNextStepper) => { 
   const { register, handleSubmit, control, watch, setValue, formState: {errors} } = useForm<CreateAssetFormData>({ 

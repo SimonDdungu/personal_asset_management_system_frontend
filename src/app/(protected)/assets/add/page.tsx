@@ -147,6 +147,13 @@ const AddAssetPage = () => {
           return;
         }
 
+        setStep(0);
+        setAssetData(null);
+        setShowAsset("");
+        setAssetProperties({});
+        setImages([]);
+        setDocs([]);
+
         router.push("/dashboard")
 
       } catch (error) {
