@@ -16,7 +16,7 @@ const RealEstateCard = ({id, assetId, assetName, image, currency, currentValue, 
   return (
     <div key={id} className='w-full relative rounded-lg overflow-hidden border border-gray-300 bg-white hover:shadow transition-shadow duration-150 cursor-pointer'>
 
-        <AssetPopOver basePath={basePath} id={assetId} assetCategory="Real Estate" assetName={assetName} />
+        <AssetPopOver basePath={basePath} id={id} assetId={assetId} assetCategory="Real Estate" assetName={assetName} />
 
         
 

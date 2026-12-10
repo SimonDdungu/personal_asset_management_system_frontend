@@ -27,7 +27,7 @@ const FinancialAssetsTable = <TData extends FinancialAssetTableRow>({
     header: 'Actions',
     cell: ({row}) => (
       <div className='relative mx-auto h-8 w-8'>
-        <AssetPopOver basePath={basePath} id={row.original.assetId} assetCategory={assetCategory} assetName={row.original.assetName} />
+        <AssetPopOver basePath={basePath} id={row.original.id} assetId={row.original.assetId} assetCategory={assetCategory} assetName={row.original.assetName} />
       </div>
     ),
   }

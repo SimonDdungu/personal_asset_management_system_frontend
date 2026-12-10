@@ -9,11 +9,12 @@ import { DeleteAssetDialog } from '../dialogs/DeleteAssetDialog'
 interface AssetPopOverProps {
     basePath: string;
     id: string;
+    assetId?: string;
     assetCategory: string;
     assetName?: string;
 }
 
-const AssetPopOver = ({basePath, id, assetCategory, assetName}: AssetPopOverProps) => {
+const AssetPopOver = ({basePath, id, assetId = id, assetCategory, assetName}: AssetPopOverProps) => {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const { mutateAsync: deleteAsset, isPending: isDeleting, error: deleteError } = useDeleteAsset();
   const router = useRouter();
@@ -55,7 +56,7 @@ const AssetPopOver = ({basePath, id, assetCategory, assetName}: AssetPopOverProp
       <DeleteAssetDialog
         open={deleteDialogOpen}
         onOpenChange={setDeleteDialogOpen}
-        onConfirm={() => handleDelete(id)}
+        onConfirm={() => handleDelete(assetId)}
         isDeleting={isDeleting}
         error={deleteError ? "Unable to delete asset. Please try again." : undefined}
         assetName={assetName}      

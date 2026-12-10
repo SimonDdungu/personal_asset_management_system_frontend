@@ -13,7 +13,7 @@ const LandCard = ({id, assetId, assetName, image, currency, currentValue, addres
 
   return (
     <div key={id} className='w-full relative rounded-lg overflow-hidden border border-gray-300 bg-white hover:shadow transition-shadow duration-150 cursor-pointer'>
-        <AssetPopOver basePath={basePath} id={assetId} assetCategory="Land" assetName={assetName} />
+        <AssetPopOver basePath={basePath} id={id} assetId={assetId} assetCategory="Land" assetName={assetName} />
 
         <div className={`relative w-full h-80 bg-gray-900/50 ${image && !imageLoaded ? "animate-pulse [animation-duration:1s]" : ""}`}>
             {image ?
