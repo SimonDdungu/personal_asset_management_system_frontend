@@ -30,7 +30,7 @@ const NumberInput = ({name, id, placeholder, label, width, height, fontSize, reg
                 name={name}
                 maxLength={max}
                 {...register(name, {
-                    setValueAs: (value: string) => value === "" ? null : Number(value.replace(/,/g, "")),
+                    setValueAs: (value: string) => value === "" ? null : Number(String(value).replace(/,/g, "")),
                     onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
                           const rawValue = e.target.value.replace(/[^\d.]/g, "").replace(/^(\d*\.?\d{0,2}).*$/, "$1");
 
