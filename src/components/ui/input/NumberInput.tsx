@@ -30,9 +30,19 @@ const NumberInput = ({name, id, placeholder, label, width, height, fontSize, reg
                 name={name}
                 maxLength={max}
                 {...register(name, {
-                    setValueAs: (value: string) => value === "" ? null : Number(value),
+                    setValueAs: (value: string) => value === "" ? null : Number(value.replace(/,/g, "")),
                     onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
-                        e.target.value = e.target.value.replace(/[^\d.]/g, "").replace(/^(\d*\.?\d{0,2}).*$/, "$1");
+                          const rawValue = e.target.value.replace(/[^\d.]/g, "").replace(/^(\d*\.?\d{0,2}).*$/, "$1");
+
+                        const numberValue = rawValue === "" ? "" : Number(rawValue);
+
+                        // Store the unformatted value
+                        e.target.value = rawValue;
+
+                        // Format what the user sees
+                        if (numberValue !== "") {
+                            e.target.value = numberValue.toLocaleString("en-US");
+                        }
                     }
                 })}
                 id={id}
