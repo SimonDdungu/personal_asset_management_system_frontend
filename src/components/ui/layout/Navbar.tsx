@@ -12,7 +12,7 @@ const Navbar = () => {
 
     const seletedBaseCurrency = useBaseCurrencyStore((state) => state.baseCurrency)
     const setBaseCurrency = useBaseCurrencyStore((state) => state.setBaseCurrency)
-    const { register, control, formState: { errors } } = useForm({})
+    const { register, control, formState: { errors } } = useForm({defaultValues: {currency: seletedBaseCurrency || "UGX"}})
 
     console.log("selected base currency", seletedBaseCurrency)
 
@@ -43,7 +43,9 @@ const Navbar = () => {
                 <span className='mx-1'>{" | "}</span>
                 <span>{today ?? <div className='h-5 w-29.5 rounded-md bg-gray-200 animate-pulse'></div>}</span>
 
-                 <div className="ml-5">
+                 <div className="flex items-center justify-start">
+                    <span className='mx-1'>{" | "}</span>
+                    <span className="mr-3 text-xs block text-nowrap">Base Currency</span>
                     <SelectInput padding='p-0' name='currency' placeholder='Select base currency' onChange={setBaseCurrency} options={currencyOptions} control={control} register={register} error={errors}/>
                 </div>
             </div>
